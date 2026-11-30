@@ -1,8 +1,8 @@
-
 "use client";
 
-import { useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useCartStore } from "@/store/useCartStore";
+import { useCelestial } from "@/components/providers/CelestialProvider";
 
 type AddToCartProps = {
   product: {
@@ -15,45 +15,49 @@ type AddToCartProps = {
   };
 };
 
-export default function AddToCartButton({
-  product,
-}: AddToCartProps) {
+type FeedbackState = {
+  type: "success" | "warning";
+  message: string;
+} | null;
+
+export default function AddToCartButton({ product }: AddToCartProps) {
   const addItem = useCartStore((state) => state.addItem);
+  const { playChime } = useCelestial();
 
   const [quantity, setQuantity] = useState(1);
+  const [feedback, setFeedback] = useState<FeedbackState>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const stockLimit = Math.max(
-    0,
-    Math.floor(product.inStock)
-  );
-
+  const stockLimit = Math.max(0, Math.floor(product.inStock));
   const isOutOfStock = stockLimit <= 0;
   const isLowStock = stockLimit > 0 && stockLimit < 5;
 
-  // Đảm bảo số lượng đang chọn luôn phù hợp với tồn kho
-  const safeQuantity = isOutOfStock
-    ? 0
-    : Math.min(quantity, stockLimit);
+  const safeQuantity = isOutOfStock ? 0 : Math.min(quantity, stockLimit);
 
-  // Giảm số lượng
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const showFeedback = (next: FeedbackState) => {
+    setFeedback(next);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setFeedback(null), 2800);
+  };
+
   const handleDecrease = (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     e.stopPropagation();
-
     setQuantity((current) => Math.max(1, current - 1));
   };
 
-  // Tăng số lượng
   const handleIncrease = (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     e.stopPropagation();
-
-    setQuantity((current) =>
-      Math.min(stockLimit, current + 1)
-    );
+    setQuantity((current) => Math.min(stockLimit, current + 1));
   };
 
-  // Thêm vào giỏ hàng
   const handleAddToCart = (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     e.stopPropagation();
@@ -62,76 +66,86 @@ export default function AddToCartButton({
 
     const addedQuantity = addItem(product, safeQuantity);
 
-    // Không thể thêm vì giỏ đã đạt giới hạn tồn kho
     if (addedQuantity === 0) {
-      alert(
-        `"${product.title}" đã đạt giới hạn tồn kho trong giỏ hàng.`
-      );
+      showFeedback({
+        type: "warning",
+        message: "Đã đạt giới hạn tồn kho trong giỏ hàng.",
+      });
       return;
     }
 
-    // Kho không đủ đáp ứng toàn bộ số lượng khách chọn
+    playChime(3);
+
     if (addedQuantity < safeQuantity) {
-      alert(
-        `Kho hiện chỉ có thể bổ sung ${addedQuantity} cuốn "${product.title}". Đã thêm ${addedQuantity} cuốn vào giỏ hàng.`
-      );
+      showFeedback({
+        type: "warning",
+        message: `Kho chỉ còn bổ sung được ${addedQuantity} cuốn. Đã thêm vào giỏ.`,
+      });
       return;
     }
 
-    alert(
-      `Đã thêm ${addedQuantity} cuốn "${product.title}" vào giỏ hàng!`
-    );
+    showFeedback({
+      type: "success",
+      message: `✦ Đã thêm ${addedQuantity} cuốn vào giỏ hàng`,
+    });
   };
 
   return (
-    <div className="mt-4 w-full space-y-4">
-
+    <div className="mt-3 w-full space-y-3">
       {/* BỘ CHỌN SỐ LƯỢNG */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-col gap-1">
-          <span className="font-sans text-sm font-bold text-slate-700">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-col">
+          <span
+            className="font-sans text-xs font-medium uppercase tracking-[0.16em]"
+            style={{ color: "var(--text-secondary)" }}
+          >
             Số lượng
           </span>
-
-          {/* Chỉ hiển thị khi tồn kho dưới 5 */}
           {isLowStock && (
-            <span className="font-sans text-xs font-semibold text-amber-600">
-              Sắp hết hàng
+            <span className="mt-0.5 font-sans text-[11px] font-medium text-amber-400">
+              Sắp hết ({stockLimit} cuốn)
             </span>
           )}
         </div>
 
         <div
-          className={`inline-flex h-12 items-center overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm ${
-            isOutOfStock ? "opacity-50" : ""
+          className={`inline-flex h-10 items-center overflow-hidden rounded-full transition-opacity ${
+            isOutOfStock ? "opacity-45" : ""
           }`}
+          style={{
+            background: "var(--surface-glass-strong)",
+            border: "1px solid var(--border-hairline)",
+          }}
         >
-          {/* Nút giảm */}
           <button
             type="button"
             onClick={handleDecrease}
             disabled={isOutOfStock || safeQuantity <= 1}
             aria-label="Giảm số lượng"
-            className="flex h-full w-12 items-center justify-center text-xl font-bold text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:text-slate-300"
+            className="flex h-full w-10 cursor-pointer items-center justify-center text-base font-medium transition-colors hover:bg-amber-400/10 disabled:cursor-not-allowed disabled:opacity-35"
+            style={{ color: "var(--text-primary)" }}
           >
             −
           </button>
 
-          {/* Số lượng hiện tại */}
           <span
             aria-live="polite"
-            className="flex h-full min-w-12 items-center justify-center border-x border-slate-200 px-3 font-sans text-base font-extrabold text-slate-900"
+            className="flex h-full min-w-10 items-center justify-center border-x px-2 font-sans text-sm font-semibold"
+            style={{
+              borderColor: "var(--border-hairline)",
+              color: "var(--accent-ink)",
+            }}
           >
             {safeQuantity}
           </span>
 
-          {/* Nút tăng */}
           <button
             type="button"
             onClick={handleIncrease}
             disabled={isOutOfStock || safeQuantity >= stockLimit}
             aria-label="Tăng số lượng"
-            className="flex h-full w-12 items-center justify-center text-xl font-bold text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:text-slate-300"
+            className="flex h-full w-10 cursor-pointer items-center justify-center text-base font-medium transition-colors hover:bg-amber-400/10 disabled:cursor-not-allowed disabled:opacity-35"
+            style={{ color: "var(--text-primary)" }}
           >
             +
           </button>
@@ -143,14 +157,21 @@ export default function AddToCartButton({
         type="button"
         onClick={handleAddToCart}
         disabled={isOutOfStock}
-        className={`flex w-full items-center justify-center gap-2 rounded-xl py-3.5 font-sans text-sm font-bold uppercase tracking-widest transition-all ${
-          isOutOfStock
-            ? "cursor-not-allowed bg-slate-100 text-slate-400"
-            : "bg-slate-900 text-white shadow-lg hover:-translate-y-0.5 hover:bg-sky-600 hover:shadow-sky-200 active:translate-y-0"
+        className={`flex w-full items-center justify-center gap-2 rounded-full py-3 font-sans text-xs font-semibold uppercase tracking-[0.16em] transition-all ${
+          isOutOfStock ? "cursor-not-allowed opacity-55" : "btn-gold cursor-pointer"
         }`}
+        style={
+          isOutOfStock
+            ? {
+                background: "var(--surface-card)",
+                border: "1px solid var(--border-hairline)",
+                color: "var(--text-muted)",
+              }
+            : undefined
+        }
       >
         <svg
-          className="h-5 w-5"
+          className="h-4 w-4 shrink-0"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -162,15 +183,31 @@ export default function AddToCartButton({
             d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
           />
         </svg>
-
-        {isOutOfStock ? "Hết hàng" : "Thêm vào giỏ hàng"}
+        <span>{isOutOfStock ? "Hết hàng" : "Thêm vào giỏ"}</span>
       </button>
 
-      {/* Chỉ hiển thị số lượng khách đang chọn */}
-      {!isOutOfStock && (
-        <p className="text-center font-sans text-xs text-slate-400">
-          Số lượng: {safeQuantity} cuốn
-        </p>
+      {/* THÔNG BÁO PHẢN HỒI MƯỢT (THAY ALERT) */}
+      {feedback && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="rounded-2xl px-3.5 py-2 text-center font-sans text-xs font-medium"
+          style={
+            feedback.type === "success"
+              ? {
+                  background: "var(--accent-soft)",
+                  border: "1px solid var(--border-strong)",
+                  color: "var(--accent-ink)",
+                }
+              : {
+                  background: "rgba(245, 158, 11, 0.14)",
+                  border: "1px solid rgba(245, 158, 11, 0.4)",
+                  color: "#FBBF24",
+                }
+          }
+        >
+          {feedback.message}
+        </div>
       )}
     </div>
   );

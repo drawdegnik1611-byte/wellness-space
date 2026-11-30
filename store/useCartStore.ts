@@ -1,4 +1,3 @@
-
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -14,12 +13,16 @@ export type CartItem = {
 
 interface CartState {
   items: CartItem[];
+  appliedVoucher: string;
+  discountAmount: number;
   addItem: (
     item: Omit<CartItem, "quantity">,
     quantity?: number
   ) => number;
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
+  setVoucher: (code: string, discountAmount: number) => void;
+  clearVoucher: () => void;
   clearCart: () => void;
   getTotalItems: () => number;
   getTotalPrice: () => number;
@@ -29,6 +32,8 @@ export const useCartStore = create<CartState>()(
   persist(
     (set, get) => ({
       items: [],
+      appliedVoucher: "",
+      discountAmount: 0,
 
       // Thêm sản phẩm với số lượng tùy chọn
       // Trả về số lượng thực tế đã thêm vào giỏ
@@ -51,23 +56,13 @@ export const useCartStore = create<CartState>()(
 
           // Nếu sản phẩm đã có trong giỏ
           if (existingItem) {
-            // Đảm bảo số lượng hiện tại không vượt tồn kho mới nhất
             const currentQuantity = Math.min(
               Math.max(1, Math.floor(existingItem.quantity)),
               stock
             );
 
-            // Số lượng còn có thể mua
-            const availableStock = Math.max(
-              0,
-              stock - currentQuantity
-            );
-
-            // Số lượng thực tế được thêm
-            addedQuantity = Math.min(
-              safeRequestedQuantity,
-              availableStock
-            );
+            const availableStock = Math.max(0, stock - currentQuantity);
+            addedQuantity = Math.min(safeRequestedQuantity, availableStock);
 
             const updatedItem = {
               ...existingItem,
@@ -76,7 +71,6 @@ export const useCartStore = create<CartState>()(
               quantity: currentQuantity + addedQuantity,
             };
 
-            // Nếu không có gì thay đổi thì giữ nguyên state
             if (
               addedQuantity === 0 &&
               existingItem.quantity === updatedItem.quantity &&
@@ -112,11 +106,15 @@ export const useCartStore = create<CartState>()(
         return addedQuantity;
       },
 
-      // Xóa sản phẩm khỏi giỏ
+      // Xóa sản phẩm khỏi giỏ (nếu giỏ trống thì gỡ luôn voucher)
       removeItem: (id) => {
-        set((state) => ({
-          items: state.items.filter((item) => item.id !== id),
-        }));
+        set((state) => {
+          const nextItems = state.items.filter((item) => item.id !== id);
+          if (nextItems.length === 0) {
+            return { items: [], appliedVoucher: "", discountAmount: 0 };
+          }
+          return { items: nextItems };
+        });
       },
 
       // Cập nhật số lượng trong giỏ hàng
@@ -144,22 +142,35 @@ export const useCartStore = create<CartState>()(
         }));
       },
 
-      // Xóa toàn bộ giỏ hàng
-      clearCart: () => set({ items: [] }),
+      // Lưu & gỡ mã giảm giá dùng chung giữa Giỏ hàng và Checkout
+      setVoucher: (code, discountAmount) =>
+        set({
+          appliedVoucher: code,
+          discountAmount: Math.max(0, Math.round(discountAmount)),
+        }),
+
+      clearVoucher: () =>
+        set({
+          appliedVoucher: "",
+          discountAmount: 0,
+        }),
+
+      // Xóa toàn bộ giỏ hàng và voucher
+      clearCart: () =>
+        set({
+          items: [],
+          appliedVoucher: "",
+          discountAmount: 0,
+        }),
 
       // Tổng số lượng sản phẩm
       getTotalItems: () =>
-        get().items.reduce(
-          (total, item) => total + item.quantity,
-          0
-        ),
+        get().items.reduce((total, item) => total + item.quantity, 0),
 
       // Tổng giá trị giỏ hàng
       getTotalPrice: () =>
         get().items.reduce((total, item) => {
-          const finalPrice =
-            item.price * (1 - item.discount / 100);
-
+          const finalPrice = item.price * (1 - item.discount / 100);
           return total + finalPrice * item.quantity;
         }, 0),
     }),

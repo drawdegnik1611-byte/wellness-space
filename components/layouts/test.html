@@ -1,0 +1,3157 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUNA FELIS — Nghệ Thuật Thiên Thể & Màu Nước Ánh Kim</title>
+
+  <!-- Google Fonts with full Vietnamese support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & DUAL THEME SYSTEM (Midnight Celestial / Vintage Parchment)
+       ========================================================================== */
+    :root {
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Gold Foil Metallic Palette */
+      --gold-light: #FDF0C4;
+      --gold-primary: #E8C36A;
+      --gold-mid: #D7A847;
+      --gold-deep: #B58225;
+      --gold-gradient: linear-gradient(135deg, #FDF0C4 0%, #E8C36A 35%, #C89332 68%, #F8E2A6 100%);
+      --gold-shimmer: linear-gradient(110deg, #C89332 0%, #E8C36A 30%, #FFF7D6 50%, #E8C36A 70%, #B58225 100%);
+
+      /* Default Theme: Đêm Thiên Thể (Midnight Celestial) */
+      --bg-base: #0A1226;
+      --bg-gradient: radial-gradient(ellipse at 20% 10%, #1C3363 0%, #111F40 42%, #091124 100%);
+      --surface-glass: rgba(18, 32, 64, 0.56);
+      --surface-glass-strong: rgba(14, 26, 54, 0.84);
+      --surface-card: rgba(22, 39, 77, 0.48);
+      --surface-card-hover: rgba(29, 51, 99, 0.68);
+      --border-hairline: rgba(232, 195, 106, 0.24);
+      --border-strong: rgba(232, 195, 106, 0.52);
+
+      --text-primary: #F6EFE2;
+      --text-secondary: #C5D2EA;
+      --text-muted: #8FA4CA;
+      --accent-ink: #E8C36A;
+      --accent-soft: rgba(232, 195, 106, 0.14);
+
+      --hero-glow: radial-gradient(circle, rgba(232, 195, 106, 0.22) 0%, rgba(78, 115, 168, 0.18) 42%, transparent 72%);
+      --shadow-elevated: 0 24px 64px rgba(3, 7, 18, 0.58), 0 0 24px rgba(232, 195, 106, 0.08);
+      --paper-grain-opacity: 0.055;
+      --astrolabe-stroke: rgba(232, 195, 106, 0.32);
+      --nav-bg: rgba(10, 18, 38, 0.72);
+    }
+
+    /* Alternate Theme: Giấy Màu Nước (Vintage Parchment — mirrors original painting backdrop) */
+    [data-theme="parchment"] {
+      --bg-base: #F5EFE4;
+      --bg-gradient: radial-gradient(ellipse at 22% 8%, #FBF7F0 0%, #F3EBDC 48%, #E9DEC9 100%);
+      --surface-glass: rgba(251, 247, 239, 0.72);
+      --surface-glass-strong: rgba(248, 242, 230, 0.94);
+      --surface-card: rgba(255, 252, 246, 0.68);
+      --surface-card-hover: rgba(255, 253, 249, 0.92);
+      --border-hairline: rgba(181, 130, 37, 0.30);
+      --border-strong: rgba(168, 116, 28, 0.62);
+
+      --text-primary: #1B2E54;
+      --text-secondary: #374E78;
+      --text-muted: #5F7396;
+      --accent-ink: #A7751F;
+      --accent-soft: rgba(181, 130, 37, 0.12);
+
+      --gold-shimmer: linear-gradient(110deg, #8F5F14 0%, #C7922E 32%, #E8C36A 50%, #B98222 68%, #7C5111 100%);
+      --hero-glow: radial-gradient(circle, rgba(223, 177, 82, 0.25) 0%, rgba(78, 115, 168, 0.14) 48%, transparent 72%);
+      --shadow-elevated: 0 22px 54px rgba(27, 46, 89, 0.12), 0 0 20px rgba(196, 146, 52, 0.12);
+      --paper-grain-opacity: 0.085;
+      --astrolabe-stroke: rgba(168, 116, 28, 0.34);
+      --nav-bg: rgba(245, 239, 228, 0.78);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE LAYOUT
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-base);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.72;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.65s ease, color 0.55s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: rgba(232, 195, 106, 0.32);
+      color: var(--text-primary);
+    }
+
+    /* Interactive Celestial Canvas Backdrop */
+    #celestial-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle Watercolor Paper Grain Overlay (SVG Fractal Noise) */
+    .paper-grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: var(--paper-grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 260 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+      transition: opacity 0.6s ease;
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 clamp(1.15rem, 4vw, 2.5rem);
+    }
+
+    /* ==========================================================================
+       3. TYPOGRAPHY & SHIMMER UTILITIES
+       ========================================================================== */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      margin-bottom: 1rem;
+    }
+
+    .gold-shimmer-text {
+      background: var(--gold-shimmer);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerFlow 7s linear infinite;
+    }
+
+    @keyframes shimmerFlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 240% center; }
+    }
+
+    .section-subtitle {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .celestial-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.4rem auto 0;
+      max-width: 280px;
+      opacity: 0.85;
+    }
+
+    .celestial-divider::before,
+    .celestial-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    }
+
+    /* ==========================================================================
+       4. NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.4s ease;
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 10px 32px rgba(5, 10, 24, 0.22);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      filter: drop-shadow(0 0 8px rgba(232, 195, 106, 0.5));
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .brand:hover .brand-icon {
+      transform: rotate(-16deg) scale(1.08);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      position: relative;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      padding: 0.35rem 0;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold-gradient);
+      transform: translateX(-50%);
+      transition: width 0.35s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent-ink);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .control-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.48rem 0.92rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-card);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 400;
+      cursor: pointer;
+      transition: all 0.32s ease;
+      min-height: 40px;
+    }
+
+    .control-pill:hover {
+      border-color: var(--border-strong);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(232, 195, 106, 0.16);
+    }
+
+    .control-pill svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      padding: 0.48rem;
+      width: 40px;
+      height: 40px;
+      justify-content: center;
+    }
+
+    .control-pill.sound-on {
+      border-color: var(--gold-primary);
+      color: var(--accent-ink);
+      box-shadow: 0 0 16px rgba(232, 195, 106, 0.25);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* Mobile Drawer */
+    .mobile-nav-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 0.75rem 1.5rem 1.25rem;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--surface-glass-strong);
+    }
+
+    .mobile-nav-drawer.open {
+      display: flex;
+    }
+
+    .mobile-nav-drawer a {
+      text-decoration: none;
+      color: var(--text-primary);
+      padding: 0.75rem 0.5rem;
+      font-size: 0.95rem;
+      border-bottom: 1px solid rgba(232, 195, 106, 0.12);
+    }
+
+    .mobile-nav-drawer a:last-child {
+      border-bottom: none;
+    }
+
+    /* ==========================================================================
+       5. BUTTONS
+       ========================================================================== */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.92rem 1.85rem;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #F3D583 0%, #D9A63E 52%, #B67F21 100%);
+      color: #131F3A;
+      box-shadow: 0 10px 28px rgba(217, 166, 62, 0.34), inset 0 1px 1px rgba(255, 250, 232, 0.8);
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.75s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(232, 195, 106, 0.48), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    }
+
+    .btn-primary:hover::before {
+      left: 140%;
+    }
+
+    .btn-outline {
+      background: var(--surface-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-3px);
+      background: var(--accent-soft);
+      border-color: var(--gold-primary);
+      box-shadow: 0 10px 26px rgba(232, 195, 106, 0.18);
+    }
+
+    /* ==========================================================================
+       6. HERO SECTION & ANIMATED CELESTIAL CAT CENTERPIECE
+       ========================================================================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 6.5rem 0 4.5rem;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: center;
+      gap: clamp(2rem, 5vw, 4.5rem);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5.6vw, 4.65rem);
+      font-weight: 600;
+      line-height: 1.08;
+      margin-bottom: 1.45rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .hero-desc {
+      font-size: clamp(0.96rem, 1.35vw, 1.06rem);
+      font-weight: 300;
+      color: var(--text-secondary);
+      max-width: 530px;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.6rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-hairline);
+      max-width: 500px;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .hero-meta-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hero-meta-value {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent-ink);
+    }
+
+    /* Hero Centerpiece Art Stage */
+    .hero-art-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1 / 1.08;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .hero-aura {
+      position: absolute;
+      inset: 4%;
+      border-radius: 50%;
+      background: var(--hero-glow);
+      filter: blur(26px);
+      animation: auraPulse 6.5s ease-in-out infinite;
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.85; }
+      50% { transform: scale(1.07); opacity: 1; }
+    }
+
+    /* Rotating Astrolabe Rings behind the Cat */
+    .astrolabe-svg {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      pointer-events: none;
+    }
+
+    .ring-cw {
+      transform-origin: 250px 250px;
+      animation: spinCW 58s linear infinite;
+    }
+
+    .ring-ccw {
+      transform-origin: 250px 250px;
+      animation: spinCCW 42s linear infinite;
+    }
+
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* Celestial Cat SVG Container */
+    .cat-artwork-wrap {
+      position: relative;
+      width: 88%;
+      max-width: 440px;
+      z-index: 2;
+      filter: drop-shadow(0 20px 40px rgba(6, 12, 28, 0.42));
+      animation: catFloat 7s ease-in-out infinite;
+    }
+
+    [data-theme="parchment"] .cat-artwork-wrap {
+      filter: drop-shadow(0 22px 38px rgba(27, 46, 89, 0.22));
+    }
+
+    @keyframes catFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .sun-rays-group {
+      transform-origin: 220px 185px;
+      animation: raysBreathe 8s ease-in-out infinite;
+    }
+
+    @keyframes raysBreathe {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.032) rotate(1.4deg); }
+    }
+
+    .starburst-pulse {
+      transform-origin: 220px 282px;
+      animation: burstTwinkle 4.2s ease-in-out infinite;
+    }
+
+    @keyframes burstTwinkle {
+      0%, 100% { opacity: 0.88; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.07); }
+    }
+
+    .twinkle-star {
+      animation: starBlink 3.4s ease-in-out infinite;
+    }
+
+    .twinkle-star.delay-1 { animation-delay: 0.9s; }
+    .twinkle-star.delay-2 { animation-delay: 1.8s; }
+    .twinkle-star.delay-3 { animation-delay: 2.5s; }
+
+    @keyframes starBlink {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    /* ==========================================================================
+       7. SECTION SPACING & SCROLL REVEAL
+       ========================================================================== */
+    section.content-section {
+      padding: clamp(4.5rem, 8vw, 7.5rem) 0;
+      position: relative;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       8. SECTION 1 — COLOR DNA & ARTISTIC PILLARS
+       ========================================================================== */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .swatch-card {
+      position: relative;
+      background: var(--surface-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 22px;
+      padding: 1.35rem 1.15rem 1.4rem;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.4s ease, background 0.35s ease;
+    }
+
+    .swatch-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--border-strong);
+      background: var(--surface-card-hover);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .swatch-blotch {
+      width: 96px;
+      height: 96px;
+      margin-bottom: 1rem;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 10px 18px rgba(8, 16, 36, 0.28));
+    }
+
+    .swatch-card:hover .swatch-blotch {
+      transform: scale(1.09) rotate(5deg);
+    }
+
+    .swatch-name {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      color: var(--text-primary);
+    }
+
+    .swatch-hex {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+      border: 1px solid rgba(232, 195, 106, 0.25);
+    }
+
+    .swatch-role {
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .swatch-copy-hint {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      font-size: 0.69rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+    }
+
+    .swatch-card:hover .swatch-copy-hint {
+      color: var(--accent-ink);
+    }
+
+    /* 3 Artistic Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .pillar-card {
+      position: relative;
+      padding: 2rem 1.75rem;
+      border-radius: 24px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-hairline);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .pillar-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 15%;
+      right: 15%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+      opacity: 0.7;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+    }
+
+    .pillar-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      color: var(--accent-ink);
+    }
+
+    .pillar-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+      color: var(--text-primary);
+    }
+
+    .pillar-desc {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ==========================================================================
+       9. SECTION 2 — INTERACTIVE 3D MYSTICAL ORACLE CARDS
+       ========================================================================== */
+    .oracle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(1.35rem, 3vw, 2.2rem);
+      max-width: 1020px;
+      margin: 0 auto 2.5rem;
+      perspective: 1400px;
+    }
+
+    .oracle-slot {
+      perspective: 1200px;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+
+    .oracle-slot.shuffling {
+      transform: scale(0.92) translateY(-12px) rotateY(18deg);
+      opacity: 0.65;
+    }
+
+    .oracle-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2.35 / 3.7;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.23, 1, 0.32, 1);
+      cursor: pointer;
+      border-radius: 24px;
+      will-change: transform;
+    }
+
+    .oracle-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .oracle-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow-elevated);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.35rem;
+    }
+
+    /* Dynamic Metallic Glare Overlay */
+    .card-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 243, 200, 0.36) 0%,
+        rgba(232, 195, 106, 0.14) 28%,
+        transparent 64%
+      );
+      mix-blend-mode: screen;
+    }
+
+    .oracle-card:hover .card-glare {
+      opacity: 1;
+    }
+
+    /* Card Back (Ornate Celestial Tarot Geometry) */
+    .oracle-back {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(78, 115, 168, 0.42), transparent 62%),
+        radial-gradient(circle at 20% 85%, rgba(223, 177, 82, 0.16), transparent 55%),
+        linear-gradient(165deg, #16284F 0%, #0E1B38 55%, #0A1328 100%);
+      color: #F6E6BC;
+    }
+
+    .oracle-frame-inner {
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(232, 195, 106, 0.42);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .oracle-frame-inner::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px dashed rgba(232, 195, 106, 0.22);
+      border-radius: 12px;
+    }
+
+    .oracle-back-numeral {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      letter-spacing: 0.28em;
+      color: #E8C36A;
+      z-index: 2;
+      margin-top: 0.4rem;
+    }
+
+    .oracle-back-art {
+      width: 78%;
+      max-width: 195px;
+      z-index: 2;
+      filter: drop-shadow(0 0 14px rgba(232, 195, 106, 0.32));
+      transition: transform 0.5s ease;
+    }
+
+    .oracle-card:hover .oracle-back-art {
+      transform: scale(1.05);
+    }
+
+    .oracle-back-cta {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(248, 226, 166, 0.85);
+      z-index: 2;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Card Front (Revealed Oracle Wisdom) */
+    .oracle-front {
+      transform: rotateY(180deg);
+      background:
+        radial-gradient(circle at 50% 24%, rgba(232, 195, 106, 0.22), transparent 55%),
+        radial-gradient(circle at 80% 82%, rgba(78, 115, 168, 0.28), transparent 55%),
+        linear-gradient(170deg, #1B305E 0%, #101E3F 62%, #0B152D 100%);
+      color: #F7F1E5;
+      text-align: center;
+      padding: 1.55rem 1.35rem;
+    }
+
+    [data-theme="parchment"] .oracle-front {
+      background:
+        radial-gradient(circle at 50% 22%, rgba(223, 177, 82, 0.22), transparent 58%),
+        radial-gradient(circle at 20% 85%, rgba(78, 115, 168, 0.14), transparent 55%),
+        linear-gradient(170deg, #FCF8F0 0%, #F3E9D8 100%);
+      color: #1B2E54;
+    }
+
+    .oracle-front-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+      z-index: 2;
+    }
+
+    .oracle-emblem {
+      width: 112px;
+      height: 112px;
+      z-index: 2;
+      filter: drop-shadow(0 8px 18px rgba(232, 195, 106, 0.34));
+    }
+
+    .oracle-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 0.2rem;
+      z-index: 2;
+    }
+
+    .oracle-en {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--accent-ink);
+      margin-bottom: 0.65rem;
+      z-index: 2;
+    }
+
+    .oracle-message {
+      font-size: 0.82rem;
+      font-weight: 300;
+      line-height: 1.62;
+      opacity: 0.92;
+      z-index: 2;
+      padding: 0 0.25rem;
+    }
+
+    .oracle-motif {
+      margin-top: 0.65rem;
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--accent-soft);
+      font-size: 0.71rem;
+      color: var(--accent-ink);
+      z-index: 2;
+    }
+
+    .oracle-controls {
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       10. SECTION 3 — EDITORIAL ART SHOWCASE (GALLERY)
+       ========================================================================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .gallery-card {
+      group: gallery;
+      background: var(--surface-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 26px;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.45s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .gallery-frame {
+      position: relative;
+      aspect-ratio: 4 / 4.4;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .gallery-frame svg {
+      width: 100%;
+      height: 100%;
+      max-width: 260px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 14px 28px rgba(8, 15, 34, 0.35));
+    }
+
+    .gallery-card:hover .gallery-frame svg {
+      transform: scale(1.06);
+    }
+
+    /* Bespoke Watercolor Art Backgrounds per Exhibit */
+    .art-bg-eclipse {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(232, 195, 106, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 25% 25%, rgba(92, 134, 194, 0.45) 0%, transparent 58%),
+        radial-gradient(circle at 80% 78%, rgba(27, 46, 89, 0.82) 0%, transparent 65%),
+        linear-gradient(155deg, #162952 0%, #0C1732 100%);
+    }
+
+    .art-bg-starchart {
+      background:
+        radial-gradient(circle at 30% 30%, rgba(244, 236, 224, 0.16) 0%, transparent 52%),
+        radial-gradient(circle at 72% 62%, rgba(78, 115, 168, 0.48) 0%, transparent 60%),
+        linear-gradient(145deg, #1D3564 0%, #102042 60%, #0A1329 100%);
+    }
+
+    .art-bg-reverie {
+      background:
+        radial-gradient(circle at 60% 35%, rgba(223, 177, 82, 0.34) 0%, transparent 50%),
+        radial-gradient(circle at 28% 70%, rgba(78, 115, 168, 0.48) 0%, transparent 58%),
+        linear-gradient(160deg, #F4ECE0 0%, #DFD4C2 32%, #5273A6 72%, #1A2D56 100%);
+    }
+
+    .gallery-zoom-badge {
+      position: absolute;
+      right: 1rem;
+      bottom: 1rem;
+      padding: 0.38rem 0.78rem;
+      border-radius: 999px;
+      background: rgba(11, 20, 42, 0.72);
+      border: 1px solid rgba(232, 195, 106, 0.45);
+      color: #F9E8BA;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .gallery-card:hover .gallery-zoom-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gallery-body {
+      padding: 1.5rem 1.55rem 1.7rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .gallery-code {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+      margin-bottom: 0.4rem;
+    }
+
+    .gallery-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+      color: var(--text-primary);
+    }
+
+    .gallery-desc {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      margin-bottom: 1.15rem;
+    }
+
+    .mini-palette {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .mini-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+    }
+
+    /* ==========================================================================
+       11. LIGHTBOX MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(6, 11, 24, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.38s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 880px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface-glass-strong);
+      border: 1px solid var(--border-strong);
+      border-radius: 28px;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.55);
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      transform: scale(0.94) translateY(16px);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-artwork {
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .modal-artwork svg {
+      width: 100%;
+      max-width: 310px;
+      height: auto;
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.38));
+    }
+
+    .modal-info {
+      padding: 2.3rem 2.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-glass);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .modal-close:hover {
+      transform: rotate(90deg);
+      background: var(--accent-soft);
+    }
+
+    .modal-notes {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .modal-colors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+
+    .modal-color-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-card);
+      font-size: 0.74rem;
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: border-color 0.25s ease;
+    }
+
+    .modal-color-chip:hover {
+      border-color: var(--gold-primary);
+    }
+
+    /* ==========================================================================
+       12. FOOTER & GOLDEN TOAST
+       ========================================================================== */
+    footer {
+      padding: 3.5rem 0 4rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .footer-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .footer-divider::before,
+    .footer-divider::after {
+      content: '';
+      height: 1px;
+      flex: 1;
+      max-width: 240px;
+      background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+    }
+
+    .footer-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      color: var(--text-primary);
+      max-width: 620px;
+      margin: 0 auto 0.85rem;
+    }
+
+    .footer-credit {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .back-to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.3rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-card);
+      color: var(--accent-ink);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.35s ease;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-4px);
+      background: var(--accent-soft);
+      box-shadow: 0 10px 24px rgba(232, 195, 106, 0.22);
+    }
+
+    /* Golden Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 1.75rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      z-index: 200;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 999px;
+      background: rgba(14, 24, 49, 0.94);
+      border: 1px solid #E8C36A;
+      color: #FDF0C4;
+      font-size: 0.84rem;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 22px rgba(232, 195, 106, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       13. RESPONSIVE DESIGN
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .swatch-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-content {
+        order: 2;
+      }
+      .hero-art-stage {
+        order: 1;
+        max-width: 390px;
+      }
+      .hero-desc,
+      .hero-meta {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-actions,
+      .hero-meta {
+        justify-content: center;
+      }
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .pillars-grid,
+      .oracle-grid {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .modal-dialog {
+        grid-template-columns: 1fr;
+      }
+      .modal-artwork {
+        min-height: 250px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .swatch-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .swatch-grid .swatch-card:last-child {
+        grid-column: span 2;
+      }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .theme-label-text {
+        display: none;
+      }
+      .brand {
+        font-size: 1.2rem;
+      }
+      .hero {
+        padding-top: 5.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Full-Screen Interactive Watercolor Nebula & Stardust Canvas -->
+  <canvas id="celestial-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Fine-Art Watercolor Paper Grain Overlay -->
+  <div class="paper-grain-overlay" aria-hidden="true"></div>
+
+  <div class="page-wrapper">
+    <!-- ======================================================================
+         NAVIGATION BAR
+         ====================================================================== -->
+    <header class="navbar" id="navbar">
+      <div class="container nav-inner">
+        <a href="#khoi-nguyen" class="brand" aria-label="LUNA FELIS Trang chủ">
+          <svg class="brand-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="brandGold" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FDF0C4" />
+                <stop offset="50%" stop-color="#E8C36A" />
+                <stop offset="100%" stop-color="#B58225" />
+              </linearGradient>
+            </defs>
+            <path d="M23.5 6.5C17.2 7.4 13 13 13.8 19.3C14.5 24.8 19.3 29 24.9 29C26.5 29 28 28.6 29.3 27.9C26.7 31 22.7 32.8 18.2 32.5C10.5 32 4.5 25.4 5 17.7C5.5 10.2 11.8 4.4 19.3 4.5C20.8 4.5 22.2 4.8 23.5 5.4V6.5Z" fill="url(#brandGold)" />
+            <path d="M26 10L27 13L30 14L27 15L26 18L25 15L22 14L25 13L26 10Z" fill="#FDF0C4" />
+            <circle cx="29.5" cy="20.5" r="1.2" fill="#E8C36A" />
+          </svg>
+          <span>LUNA FELIS</span>
+        </a>
+
+        <nav aria-label="Điều hướng chính">
+          <ul class="nav-links">
+            <li><a href="#khoi-nguyen" class="active">Khởi Nguyên</a></li>
+            <li><a href="#ban-sac-mau">Bản Sắc Màu</a></li>
+            <li><a href="#la-bai-thien-the">Lá Bài Thiên Thể</a></li>
+            <li><a href="#bo-suu-tap">Bộ Sưu Tập</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-controls">
+          <!-- Sound Toggle (Web Audio Pentatonic Chimes, muted by default) -->
+          <button
+            class="control-pill icon-btn"
+            id="soundToggle"
+            type="button"
+            title="Bật/Tắt chuông gió thiên thể"
+            aria-label="Bật hoặc tắt âm thanh chuông thiên thể"
+            aria-pressed="false"
+          >
+            <svg id="soundOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <svg id="soundOnIcon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+
+          <!-- Theme Switcher (Midnight Celestial <-> Vintage Parchment) -->
+          <button
+            class="control-pill"
+            id="themeToggle"
+            type="button"
+            aria-label="Chuyển đổi giao diện Đêm Thiên Thể và Giấy Màu Nước"
+          >
+            <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg id="themeIconSun" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span class="theme-label-text" id="themeLabel">Giấy Màu Nước</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button
+            class="control-pill icon-btn mobile-menu-btn"
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Mở menu điều hướng"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div class="mobile-nav-drawer" id="mobileNavDrawer">
+        <a href="#khoi-nguyen">Khởi Nguyên</a>
+        <a href="#ban-sac-mau">Bản Sắc Màu</a>
+        <a href="#la-bai-thien-the">Lá Bài Thiên Thể</a>
+        <a href="#bo-suu-tap">Bộ Sưu Tập</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ====================================================================
+           HERO SECTION — CELESTIAL CAT CENTERPIECE
+           ==================================================================== -->
+      <section class="hero" id="khoi-nguyen">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="eyebrow">✦ NGHỆ THUẬT THIÊN THỂ &amp; MÀU NƯỚC ÁNH KIM ✦</div>
+            <h1 class="hero-title">
+              <span class="gold-shimmer-text">Khi Ánh Trăng</span><br />
+              Chạm Vào <em>Tĩnh Lặng</em>
+            </h1>
+            <p class="hero-desc">
+              Lấy cảm hứng từ bức họa mèo thiên thể bằng màu nước chàm sâu và lá vàng ánh kim, không gian này tái hiện sự giao hòa mộng mơ giữa kỹ thuật loang màu mềm mại, nét vẽ mảnh tinh tế kiểu Tarot và vẻ lấp lánh huyền nhiệm của bầu trời sao.
+            </p>
+            <div class="hero-actions">
+              <a href="#la-bai-thien-the" class="btn btn-primary" data-chime="0">
+                <span>✦ Rút Lá Bài Hôm Nay</span>
+              </a>
+              <a href="#ban-sac-mau" class="btn btn-outline" data-chime="2">
+                <span>Khám Phá Bảng Màu</span>
+              </a>
+            </div>
+            <div class="hero-meta">
+              <div class="hero-meta-item">
+                <span class="hero-meta-label">Trường Phái</span>
+                <span class="hero-meta-value">Celestial &amp; Whimsical</span>
+              </div>
+              <div class="hero-meta-item">
+                <span class="hero-meta-label">Chất Liệu</span>
+                <span class="hero-meta-value">Màu Nước &amp; Dát Vàng</span>
+              </div>
+              <div class="hero-meta-item">
+                <span class="hero-meta-label">Tương Tác</span>
+                <span class="hero-meta-value">Chạm Để Tỏa Sao</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Centerpiece Animated Celestial Cat + Astrolabe -->
+          <div class="hero-art-stage">
+            <div class="hero-aura" aria-hidden="true"></div>
+
+            <!-- Rotating Concentric Fine-Line Golden Astrolabe -->
+            <svg class="astrolabe-svg" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g class="ring-cw" stroke="var(--astrolabe-stroke)">
+                <circle cx="250" cy="250" r="234" stroke-width="0.9" stroke-dasharray="3 6" />
+                <circle cx="250" cy="250" r="218" stroke-width="0.8" />
+                <!-- Zodiac / Degree Ticks -->
+                <line x1="250" y1="16" x2="250" y2="34" stroke-width="1.2" />
+                <line x1="250" y1="466" x2="250" y2="484" stroke-width="1.2" />
+                <line x1="16" y1="250" x2="34" y2="250" stroke-width="1.2" />
+                <line x1="466" y1="250" x2="484" y2="250" stroke-width="1.2" />
+                <line x1="85" y1="85" x2="98" y2="98" stroke-width="1" />
+                <line x1="402" y1="402" x2="415" y2="415" stroke-width="1" />
+                <line x1="415" y1="85" x2="402" y2="98" stroke-width="1" />
+                <line x1="98" y1="402" x2="85" y2="415" stroke-width="1" />
+                <circle cx="250" cy="32" r="3.5" fill="#E8C36A" stroke="none" />
+                <circle cx="468" cy="250" r="2.5" fill="#FDF0C4" stroke="none" />
+                <circle cx="32" cy="250" r="2.5" fill="#FDF0C4" stroke="none" />
+              </g>
+              <g class="ring-ccw" stroke="var(--astrolabe-stroke)">
+                <circle cx="250" cy="250" r="192" stroke-width="0.7" stroke-dasharray="10 8" />
+                <polygon points="250,58 416,346 84,346" stroke-width="0.55" opacity="0.55" />
+                <polygon points="250,442 84,154 416,154" stroke-width="0.55" opacity="0.45" />
+                <circle cx="250" cy="58" r="2.6" fill="#E8C36A" stroke="none" />
+                <circle cx="250" cy="442" r="2.6" fill="#E8C36A" stroke="none" />
+              </g>
+            </svg>
+
+            <!-- Bespoke Animated Celestial Watercolor Cat SVG (Inspired directly by the uploaded painting) -->
+            <div class="cat-artwork-wrap">
+              <svg viewBox="0 0 440 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa Mèo Thiên Thể với vầng hào quang mặt trời, trăng lưỡi liềm dát vàng trên trán và họa tiết sao loang màu chàm">
+                <defs>
+                  <!-- Watercolor Wash Filters -->
+                  <filter id="wcSoft" x="-12%" y="-12%" width="124%" height="124%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="11" result="noise" />
+                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+                  </filter>
+
+                  <filter id="goldGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="3.5" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+
+                  <!-- Layered Indigo/Cerulean Watercolor Gradients -->
+                  <linearGradient id="rayGrad" x1="220" y1="30" x2="220" y2="290" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#35568E" />
+                    <stop offset="48%" stop-color="#5B84BA" />
+                    <stop offset="100%" stop-color="#264073" />
+                  </linearGradient>
+
+                  <radialGradient id="headWash" cx="50%" cy="68%" r="60%">
+                    <stop offset="0%" stop-color="#F1EDE7" />
+                    <stop offset="32%" stop-color="#DCE4EE" />
+                    <stop offset="65%" stop-color="#7EA0CB" />
+                    <stop offset="100%" stop-color="#274277" />
+                  </radialGradient>
+
+                  <radialGradient id="bodyWash" cx="46%" cy="32%" r="72%">
+                    <stop offset="0%" stop-color="#6B93C5" />
+                    <stop offset="38%" stop-color="#3F659E" />
+                    <stop offset="72%" stop-color="#223A6E" />
+                    <stop offset="100%" stop-color="#111F42" />
+                  </radialGradient>
+
+                  <linearGradient id="tailWash" x1="70" y1="430" x2="395" y2="390" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#182C58" />
+                    <stop offset="45%" stop-color="#355B95" />
+                    <stop offset="78%" stop-color="#6C94C4" />
+                    <stop offset="100%" stop-color="#243F75" />
+                  </linearGradient>
+
+                  <linearGradient id="legShadow" x1="220" y1="260" x2="220" y2="455" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#658EC2" stop-opacity="0.7" />
+                    <stop offset="65%" stop-color="#2F5189" stop-opacity="0.92" />
+                    <stop offset="100%" stop-color="#192D5A" stop-opacity="0.96" />
+                  </linearGradient>
+
+                  <!-- Luminous Shimmering Metallic Gold Foil Gradient -->
+                  <linearGradient id="moonGoldFoil" x1="175" y1="100" x2="262" y2="185" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFF5CC">
+                      <animate attributeName="stop-color" values="#FFF5CC;#E8BE5A;#FFF5CC" dur="4.5s" repeatCount="indefinite" />
+                    </stop>
+                    <stop offset="35%" stop-color="#F2C85B" />
+                    <stop offset="72%" stop-color="#C98A1F" />
+                    <stop offset="100%" stop-color="#F7DC88">
+                      <animate attributeName="stop-color" values="#F7DC88;#B87814;#F7DC88" dur="4.5s" repeatCount="indefinite" />
+                    </stop>
+                  </linearGradient>
+
+                  <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FDF2C8" />
+                    <stop offset="50%" stop-color="#E5B953" />
+                    <stop offset="100%" stop-color="#C08926" />
+                  </linearGradient>
+
+                  <!-- Clip Paths for Watercolor Dapples -->
+                  <clipPath id="bodyClip">
+                    <path d="M168 232 C164 265, 130 330, 114 398 C108 424, 122 446, 152 448 L294 448 C324 446, 336 420, 326 392 C308 332, 276 266, 272 232 Z" />
+                  </clipPath>
+                  <clipPath id="headClip">
+                    <ellipse cx="220" cy="184" rx="84" ry="64" />
+                  </clipPath>
+                </defs>
+
+                <!-- 1. WAVY ORGANIC SOLAR RAYS AROUND HEAD -->
+                <g class="sun-rays-group" filter="url(#wcSoft)">
+                  <!-- Top Center & Crown Rays -->
+                  <path d="M210 124 C202 88, 224 58, 217 24 C232 54, 240 84, 232 124 Z" fill="url(#rayGrad)" />
+                  <path d="M180 132 C162 96, 174 62, 150 35 C182 54, 198 86, 202 128 Z" fill="url(#rayGrad)" opacity="0.92" />
+                  <path d="M242 128 C252 88, 274 62, 294 38 C288 74, 276 102, 260 134 Z" fill="url(#rayGrad)" opacity="0.94" />
+                  <!-- Left Wavy Rays -->
+                  <path d="M148 150 C118 122, 110 88, 86 78 C118 82, 138 106, 162 138 Z" fill="url(#rayGrad)" opacity="0.88" />
+                  <path d="M138 176 C100 162, 86 144, 58 148 C84 128, 118 144, 148 164 Z" fill="url(#rayGrad)" opacity="0.92" />
+                  <path d="M138 202 C98 202, 74 186, 48 208 C76 174, 106 184, 142 190 Z" fill="url(#rayGrad)" opacity="0.95" />
+                  <path d="M148 224 C112 238, 92 240, 68 264 C86 232, 114 222, 146 212 Z" fill="url(#rayGrad)" opacity="0.85" />
+                  <path d="M164 242 C136 266, 126 286, 114 316 C120 278, 138 256, 158 232 Z" fill="url(#rayGrad)" opacity="0.88" />
+                  <!-- Right Wavy Rays -->
+                  <path d="M292 148 C322 122, 336 96, 360 88 C334 106, 322 128, 302 154 Z" fill="url(#rayGrad)" opacity="0.88" />
+                  <path d="M302 174 C338 158, 356 146, 384 152 C356 134, 326 148, 296 164 Z" fill="url(#rayGrad)" opacity="0.94" />
+                  <path d="M302 200 C342 198, 368 188, 394 208 C366 178, 336 186, 298 188 Z" fill="url(#rayGrad)" opacity="0.92" />
+                  <path d="M292 222 C328 238, 346 244, 370 264 C350 232, 324 220, 294 210 Z" fill="url(#rayGrad)" opacity="0.86" />
+                  <path d="M278 240 C306 262, 316 284, 328 310 C318 276, 300 254, 282 230 Z" fill="url(#rayGrad)" opacity="0.86" />
+
+                  <!-- Delicate Gold Stars & Bubbles inside Rays -->
+                  <g fill="#FDF0C4" opacity="0.9">
+                    <path d="M219 72 L221 78 L227 80 L221 82 L219 88 L217 82 L211 80 L217 78 Z" class="twinkle-star" />
+                    <path d="M342 184 L343.5 188 L347.5 189.5 L343.5 191 L342 195 L340.5 191 L336.5 189.5 L340.5 188 Z" class="twinkle-star delay-1" />
+                    <path d="M98 184 L99.5 188 L103.5 189.5 L99.5 191 L98 195 L96.5 191 L92.5 189.5 L96.5 188 Z" class="twinkle-star delay-2" />
+                    <circle cx="164" cy="70" r="2.2" />
+                    <circle cx="272" cy="76" r="2" />
+                    <circle cx="332" cy="148" r="3.6" fill="none" stroke="#F8E2A6" stroke-width="0.9" />
+                    <circle cx="104" cy="154" r="3.4" fill="none" stroke="#F8E2A6" stroke-width="0.9" />
+                  </g>
+                </g>
+
+                <!-- 2. CURVED TAIL WRAPPING ACROSS BASE -->
+                <path
+                  d="M278 446 L356 446 C394 446, 408 422, 404 398 C400 374, 378 362, 344 366 C322 369, 304 382, 294 396 L310 412 C322 396, 336 388, 352 388 C368 388, 378 396, 378 408 C378 422, 366 428, 344 428 L92 428 C66 428, 48 434, 46 448 C44 462, 68 468, 108 468 L346 468 C398 468, 424 444, 424 404"
+                  fill="none"
+                  stroke="url(#tailWash)"
+                  stroke-width="26"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <!-- Fine Gold Hairline Accent along Tail -->
+                <path
+                  d="M62 454 C112 464, 290 464, 354 462 C398 460, 418 434, 414 402"
+                  stroke="url(#goldLine)"
+                  stroke-width="1"
+                  stroke-opacity="0.72"
+                  fill="none"
+                />
+
+                <!-- 3. SEATED FELINE BODY (WATERCOLOR WASH) -->
+                <path
+                  d="M168 232 C164 265, 130 330, 114 398 C108 424, 122 446, 152 448 L294 448 C324 446, 336 420, 326 392 C308 332, 276 266, 272 232 Z"
+                  fill="url(#bodyWash)"
+                />
+
+                <!-- Soft Watercolor Clouds inside Body -->
+                <g clip-path="url(#bodyClip)" opacity="0.52">
+                  <ellipse cx="185" cy="295" rx="68" ry="52" fill="#8DB4DF" filter="url(#wcSoft)" />
+                  <ellipse cx="268" cy="365" rx="62" ry="68" fill="#132145" filter="url(#wcSoft)" />
+                  <ellipse cx="165" cy="395" rx="54" ry="44" fill="#5D92B6" filter="url(#wcSoft)" />
+                  <ellipse cx="225" cy="278" rx="44" ry="38" fill="#E8C36A" opacity="0.32" />
+                </g>
+
+                <!-- Slender Front Legs & Soft Paws -->
+                <path
+                  d="M174 276 C178 326, 188 386, 192 442 C192 454, 198 460, 207 460 C215 460, 219 452, 219 442 C218 386, 216 334, 216 296"
+                  fill="url(#legShadow)"
+                  stroke="#A8C4E5"
+                  stroke-opacity="0.28"
+                  stroke-width="1"
+                />
+                <path
+                  d="M266 276 C262 326, 252 386, 248 442 C248 454, 242 460, 233 460 C225 460, 221 452, 221 442 C222 386, 224 334, 224 296"
+                  fill="url(#legShadow)"
+                  stroke="#A8C4E5"
+                  stroke-opacity="0.28"
+                  stroke-width="1"
+                />
+                <!-- Subtle Warm Rosy Glow on Paws like Painting -->
+                <ellipse cx="204" cy="452" rx="14" ry="8" fill="#9A727B" opacity="0.45" />
+                <ellipse cx="236" cy="452" rx="14" ry="8" fill="#5A7EA6" opacity="0.42" />
+
+                <!-- 4. CHEST GOLDEN STARBURST & BODY CONSTELLATIONS -->
+                <g class="starburst-pulse" filter="url(#goldGlow)">
+                  <circle cx="220" cy="282" r="24" stroke="url(#goldLine)" stroke-width="1.35" opacity="0.92" />
+                  <circle cx="220" cy="282" r="14" stroke="#FDF0C4" stroke-width="0.7" stroke-dasharray="2 3" opacity="0.8" />
+                  <!-- Radiating Fine Starburst Needles -->
+                  <g stroke="url(#goldLine)" stroke-linecap="round">
+                    <line x1="220" y1="238" x2="220" y2="334" stroke-width="1.5" />
+                    <line x1="176" y1="282" x2="264" y2="282" stroke-width="1.4" />
+                    <line x1="188" y1="250" x2="252" y2="314" stroke-width="1.2" />
+                    <line x1="252" y1="250" x2="188" y2="314" stroke-width="1.2" />
+                    <line x1="201" y1="244" x2="239" y2="320" stroke-width="0.8" opacity="0.85" />
+                    <line x1="239" y1="244" x2="201" y2="320" stroke-width="0.8" opacity="0.85" />
+                    <line x1="182" y1="264" x2="258" y2="300" stroke-width="0.8" opacity="0.85" />
+                    <line x1="258" y1="264" x2="182" y2="300" stroke-width="0.8" opacity="0.85" />
+                  </g>
+                  <circle cx="220" cy="282" r="4.2" fill="#FFF7D6" />
+                </g>
+
+                <!-- Secondary Mini Constellations & Crescents on Body/Tail -->
+                <g fill="#F8E2A6" stroke="#E8C36A">
+                  <!-- Right Hip Starburst -->
+                  <g opacity="0.82" stroke-width="1">
+                    <circle cx="292" cy="368" r="14" fill="none" />
+                    <line x1="292" y1="344" x2="292" y2="392" />
+                    <line x1="268" y1="368" x2="316" y2="368" />
+                    <line x1="276" y1="352" x2="308" y2="384" />
+                    <line x1="308" y1="352" x2="276" y2="384" />
+                  </g>
+                  <!-- Left Tiny Crescent & Stars -->
+                  <path d="M148 370 C142 372, 141 380, 147 383 C143 385, 136 381, 136 375 C136 369, 143 366, 148 370 Z" stroke="none" opacity="0.8" />
+                  <path d="M138 408 L140 414 L146 416 L140 418 L138 424 L136 418 L130 416 L136 414 Z" stroke="none" class="twinkle-star delay-1" />
+                  <path d="M114 456 L116 462 L122 464 L116 466 L114 472 L112 466 L106 464 L112 462 Z" stroke="none" class="twinkle-star delay-2" />
+                  <path d="M388 424 L390 429 L395 431 L390 433 L388 438 L386 433 L381 431 L386 429 Z" stroke="none" class="twinkle-star delay-3" />
+                  <!-- Golden Stardust Speckles -->
+                  <circle cx="195" cy="336" r="1.6" stroke="none" />
+                  <circle cx="242" cy="330" r="1.4" stroke="none" />
+                  <circle cx="220" cy="356" r="1.5" stroke="none" />
+                  <circle cx="158" cy="342" r="1.3" stroke="none" />
+                  <circle cx="284" cy="408" r="1.8" stroke="none" />
+                  <circle cx="80" cy="454" r="3.4" fill="none" stroke-width="1" />
+                </g>
+
+                <!-- 5. POINTED EARS WITH DELICATE FINE-LINE FUR -->
+                <!-- Left Ear -->
+                <path d="M144 176 L130 100 L194 136 Z" fill="#1F3666" stroke="#FDF0C4" stroke-width="0.9" stroke-opacity="0.7" />
+                <path d="M148 168 L138 114 L182 140 Z" fill="#3C5E96" opacity="0.82" />
+                <!-- Fine White-Gold Ear Tuft Lines (Left) -->
+                <g stroke="#F4EFE6" stroke-width="0.85" stroke-opacity="0.75" stroke-linecap="round">
+                  <line x1="143" y1="126" x2="176" y2="146" />
+                  <line x1="145" y1="134" x2="174" y2="152" />
+                  <line x1="147" y1="142" x2="171" y2="158" />
+                  <line x1="149" y1="150" x2="167" y2="163" />
+                </g>
+
+                <!-- Right Ear -->
+                <path d="M296 176 L310 100 L246 136 Z" fill="#1F3666" stroke="#FDF0C4" stroke-width="0.9" stroke-opacity="0.7" />
+                <path d="M292 168 L302 114 L258 140 Z" fill="#3C5E96" opacity="0.82" />
+                <!-- Fine White-Gold Ear Tuft Lines (Right) -->
+                <g stroke="#F4EFE6" stroke-width="0.85" stroke-opacity="0.75" stroke-linecap="round">
+                  <line x1="297" y1="126" x2="264" y2="146" />
+                  <line x1="295" y1="134" x2="266" y2="152" />
+                  <line x1="293" y1="142" x2="269" y2="158" />
+                  <line x1="291" y1="150" x2="273" y2="163" />
+                </g>
+
+                <!-- 6. FELINE HEAD WITH SOFT WATERCOLOR GRADIENT -->
+                <ellipse cx="220" cy="184" rx="84" ry="64" fill="url(#headWash)" stroke="#FDF2CE" stroke-width="1" stroke-opacity="0.55" />
+                <g clip-path="url(#headClip)" opacity="0.46">
+                  <ellipse cx="164" cy="158" rx="46" ry="38" fill="#2A467C" filter="url(#wcSoft)" />
+                  <ellipse cx="276" cy="158" rx="46" ry="38" fill="#2B487E" filter="url(#wcSoft)" />
+                  <ellipse cx="220" cy="212" rx="68" ry="32" fill="#FFFBF4" />
+                  <ellipse cx="165" cy="204" rx="22" ry="14" fill="#F2D8A0" opacity="0.55" />
+                </g>
+
+                <!-- 7. RADIANT GOLDEN FOIL CRESCENT MOON ON FOREHEAD -->
+                <g filter="url(#goldGlow)">
+                  <path
+                    d="M234 114 C208 112, 186 132, 186 158 C186 184, 208 202, 236 198 C246 196, 255 191, 261 184 C244 190, 224 182, 217 166 C210 148, 218 128, 236 121 C242 118, 248 117, 254 118 C248 115, 241 114, 234 114 Z"
+                    fill="url(#moonGoldFoil)"
+                    stroke="#FFF4CC"
+                    stroke-width="1.1"
+                  />
+                  <!-- Gold Leaf Brush Texture Lines inside Moon -->
+                  <path d="M202 146 C198 160, 204 176, 218 184" stroke="#FFF9DF" stroke-width="1.2" stroke-opacity="0.72" stroke-linecap="round" fill="none" />
+                  <path d="M210 128 C203 136, 198 148, 198 160" stroke="#B27316" stroke-width="0.9" stroke-opacity="0.55" stroke-linecap="round" fill="none" />
+                </g>
+
+                <!-- 8. SERENE CLOSED EYES, EYELASHES, NOSE, SMILE & WHISKERS -->
+                <!-- Left Closed Eye + Delicate Eyelashes -->
+                <path d="M158 196 Q180 205 202 199" stroke="#221D29" stroke-width="2.1" stroke-linecap="round" fill="none" />
+                <g stroke="#2B2535" stroke-width="0.9" stroke-linecap="round">
+                  <line x1="162" y1="198" x2="156" y2="203" />
+                  <line x1="168" y1="200" x2="163" y2="206" />
+                  <line x1="175" y1="202" x2="171" y2="208" />
+                  <line x1="182" y1="203" x2="180" y2="209" />
+                  <line x1="190" y1="202" x2="190" y2="208" />
+                  <line x1="197" y1="201" x2="199" y2="206" />
+                </g>
+
+                <!-- Right Closed Eye + Delicate Eyelashes -->
+                <path d="M238 199 Q260 205 282 196" stroke="#221D29" stroke-width="2.1" stroke-linecap="round" fill="none" />
+                <g stroke="#2B2535" stroke-width="0.9" stroke-linecap="round">
+                  <line x1="278" y1="198" x2="284" y2="203" />
+                  <line x1="272" y1="200" x2="277" y2="206" />
+                  <line x1="265" y1="202" x2="269" y2="208" />
+                  <line x1="258" y1="203" x2="260" y2="209" />
+                  <line x1="250" y1="202" x2="250" y2="208" />
+                  <line x1="243" y1="201" x2="241" y2="206" />
+                </g>
+
+                <!-- Tiny Soft Rose-Gold Nose & Gentle Smile -->
+                <path d="M215 214 Q220 212 225 214 L220 220 Z" fill="#E39B9B" />
+                <path d="M220 220 L220 225" stroke="#5D4B55" stroke-width="1.1" stroke-linecap="round" />
+                <path d="M202 227 Q211 234 220 225 Q229 234 238 227" stroke="#5D4B55" stroke-width="1.25" stroke-linecap="round" fill="none" />
+
+                <!-- Fine Delicate White-Gold Whiskers -->
+                <g stroke="#F8F0DE" stroke-width="0.95" stroke-opacity="0.88" stroke-linecap="round">
+                  <!-- Left Whiskers -->
+                  <line x1="176" y1="216" x2="108" y2="212" />
+                  <line x1="176" y1="221" x2="104" y2="224" />
+                  <line x1="178" y1="226" x2="116" y2="238" />
+                  <!-- Right Whiskers -->
+                  <line x1="264" y1="216" x2="332" y2="212" />
+                  <line x1="264" y1="221" x2="336" y2="224" />
+                  <line x1="262" y1="226" x2="324" y2="238" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 1 — BẢNG MÀU & CHẤT LIỆU (COLOR DNA & ARTISTIC PILLARS)
+           ==================================================================== -->
+      <section class="content-section" id="ban-sac-mau">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="eyebrow">✦ BẢN SẮC MÀU &amp; CHẤT LIỆU ✦</div>
+            <h2 class="section-title">
+              Sắc Tố <span class="gold-shimmer-text">Chàm Loang &amp; Nhũ Vàng</span>
+            </h2>
+            <p class="section-subtitle">
+              Năm gam màu chủ đạo chiết xuất trực tiếp từ tác phẩm gốc — chạm vào từng vết loang màu nước để sao chép mã màu Hex cho dự án thiết kế của bạn.
+            </p>
+            <div class="celestial-divider" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#E8C36A">
+                <path d="M12 2L14 9L21 11L14 13L12 20L10 13L3 11L10 9L12 2Z" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- 5 Interactive Watercolor Swatches -->
+          <div class="swatch-grid reveal">
+            <!-- Swatch 1 -->
+            <button class="swatch-card" type="button" data-hex="#1B2E59" data-name="Chàm Vũ Trụ">
+              <svg class="swatch-blotch" viewBox="0 0 110 110" fill="none">
+                <defs>
+                  <radialGradient id="sw1" cx="40%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#355594" />
+                    <stop offset="55%" stop-color="#1B2E59" />
+                    <stop offset="100%" stop-color="#0F1B38" />
+                  </radialGradient>
+                </defs>
+                <path d="M56 12 C78 10, 97 27, 96 52 C95 77, 81 98, 54 96 C27 94, 11 80, 14 53 C17 26, 34 14, 56 12 Z" fill="url(#sw1)" />
+                <circle cx="38" cy="36" r="14" fill="#5D84BD" opacity="0.28" />
+                <circle cx="72" cy="40" r="1.8" fill="#F8E2A6" />
+                <circle cx="64" cy="70" r="1.2" fill="#FDF0C4" />
+              </svg>
+              <span class="swatch-name">Chàm Vũ Trụ</span>
+              <span class="swatch-hex">#1B2E59</span>
+              <span class="swatch-role">Sắc nền thân mèo sâu thẳm, tạo chiều sâu huyền bí của màn đêm.</span>
+              <span class="swatch-copy-hint">Chạm để sao chép</span>
+            </button>
+
+            <!-- Swatch 2 -->
+            <button class="swatch-card" type="button" data-hex="#4E73A8" data-name="Xanh Loang Sương">
+              <svg class="swatch-blotch" viewBox="0 0 110 110" fill="none">
+                <defs>
+                  <radialGradient id="sw2" cx="42%" cy="38%" r="68%">
+                    <stop offset="0%" stop-color="#8EB2DC" />
+                    <stop offset="55%" stop-color="#4E73A8" />
+                    <stop offset="100%" stop-color="#2F4C7F" />
+                  </radialGradient>
+                </defs>
+                <path d="M52 14 C75 16, 98 30, 94 56 C90 82, 74 96, 48 95 C22 94, 12 72, 16 48 C20 24, 29 12, 52 14 Z" fill="url(#sw2)" />
+                <ellipse cx="44" cy="42" rx="18" ry="12" fill="#D5E4F5" opacity="0.32" />
+                <circle cx="74" cy="60" r="1.6" fill="#FDF0C4" />
+              </svg>
+              <span class="swatch-name">Xanh Loang Sương</span>
+              <span class="swatch-hex">#4E73A8</span>
+              <span class="swatch-role">Lớp màu nước chuyển sắc mềm mại trên hào quang và gò má.</span>
+              <span class="swatch-copy-hint">Chạm để sao chép</span>
+            </button>
+
+            <!-- Swatch 3 -->
+            <button class="swatch-card" type="button" data-hex="#DFB152" data-name="Nhũ Vàng Ánh Kim">
+              <svg class="swatch-blotch" viewBox="0 0 110 110" fill="none">
+                <defs>
+                  <linearGradient id="sw3" x1="15" y1="15" x2="95" y2="95" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFF2BF" />
+                    <stop offset="48%" stop-color="#DFB152" />
+                    <stop offset="100%" stop-color="#A87219" />
+                  </linearGradient>
+                </defs>
+                <path d="M58 12 C82 18, 97 34, 94 58 C91 82, 70 97, 46 94 C22 91, 10 74, 16 48 C22 22, 34 6, 58 12 Z" fill="url(#sw3)" />
+                <path d="M36 42 C46 30, 62 28, 72 36" stroke="#FFF9DF" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+                <path d="M68 62 L70 67 L75 69 L70 71 L68 76 L66 71 L61 69 L66 67 Z" fill="#FFF9DF" />
+              </svg>
+              <span class="swatch-name">Nhũ Vàng Ánh Kim</span>
+              <span class="swatch-hex">#DFB152</span>
+              <span class="swatch-role">Điểm nhấn dát vàng trên trăng lưỡi liềm, chòm sao và tia sáng.</span>
+              <span class="swatch-copy-hint">Chạm để sao chép</span>
+            </button>
+
+            <!-- Swatch 4 -->
+            <button class="swatch-card" type="button" data-hex="#F4ECE0" data-name="Giấy Cổ Điển">
+              <svg class="swatch-blotch" viewBox="0 0 110 110" fill="none">
+                <defs>
+                  <radialGradient id="sw4" cx="45%" cy="40%" r="65%">
+                    <stop offset="0%" stop-color="#FFFDF9" />
+                    <stop offset="60%" stop-color="#F4ECE0" />
+                    <stop offset="100%" stop-color="#DDD0BA" />
+                  </radialGradient>
+                </defs>
+                <path d="M54 14 C79 12, 95 29, 95 54 C95 79, 77 95, 52 95 C27 95, 13 78, 15 53 C17 28, 29 16, 54 14 Z" fill="url(#sw4)" stroke="#C9B799" stroke-width="1" />
+                <circle cx="64" cy="38" r="10" fill="#E8C36A" opacity="0.22" />
+              </svg>
+              <span class="swatch-name">Giấy Cổ Điển</span>
+              <span class="swatch-hex">#F4ECE0</span>
+              <span class="swatch-role">Tông giấy màu nước vân nhám ấm áp làm bật lên sắc xanh chàm.</span>
+              <span class="swatch-copy-hint">Chạm để sao chép</span>
+            </button>
+
+            <!-- Swatch 5 -->
+            <button class="swatch-card" type="button" data-hex="#0D1830" data-name="Đêm Huyền Diệu">
+              <svg class="swatch-blotch" viewBox="0 0 110 110" fill="none">
+                <defs>
+                  <radialGradient id="sw5" cx="38%" cy="34%" r="70%">
+                    <stop offset="0%" stop-color="#253E73" />
+                    <stop offset="52%" stop-color="#0D1830" />
+                    <stop offset="100%" stop-color="#060C1A" />
+                  </radialGradient>
+                </defs>
+                <path d="M50 13 C74 11, 96 28, 95 54 C94 80, 76 96, 50 96 C24 96, 12 76, 15 50 C18 24, 26 15, 50 13 Z" fill="url(#sw5)" stroke="rgba(232,195,106,0.35)" stroke-width="1" />
+                <circle cx="42" cy="40" r="1.4" fill="#FDF0C4" />
+                <circle cx="68" cy="54" r="1.8" fill="#E8C36A" />
+                <circle cx="52" cy="72" r="1.1" fill="#C5D2EA" />
+              </svg>
+              <span class="swatch-name">Đêm Huyền Diệu</span>
+              <span class="swatch-hex">#0D1830</span>
+              <span class="swatch-role">Độ tương phản sâu giúp ánh sao và chi tiết ánh kim bừng sáng.</span>
+              <span class="swatch-copy-hint">Chạm để sao chép</span>
+            </button>
+          </div>
+
+          <!-- 3 Fine-Line Artistic Pillars -->
+          <div class="pillars-grid reveal">
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                  <path d="M8.5 14.5A3.5 3.5 0 0 0 12 18" opacity="0.6" />
+                </svg>
+              </div>
+              <h3 class="pillar-title">Loang Màu Nước (Watercolor Wash)</h3>
+              <p class="pillar-desc">
+                Các lớp màu chàm, xanh sương và kem sữa hòa quyện mượt mà không ranh giới cứng, mang đến cảm giác nhẹ bẫng như sương đêm trôi qua bầu trời.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="9" stroke-dasharray="2 2.5" />
+                  <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" stroke-width="1.1" />
+                </svg>
+              </div>
+              <h3 class="pillar-title">Nét Mảnh Huyền Bí (Fine Line Art)</h3>
+              <p class="pillar-desc">
+                Từng sợi râu, hàng mi khép hờ và hình học chiêm tinh được tút bằng nét cực thanh, tạo độ sắc sảo đối lập đầy mê hoặc trên nền màu mờ ảo.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
+                </svg>
+              </div>
+              <h3 class="pillar-title">Dát Vàng Thiên Thể (Gold Foil)</h3>
+              <p class="pillar-desc">
+                Ánh nhũ vàng bắt sáng trên vầng trăng khuyết và chòm sao ngực mang lại hơi thở cổ điển, sang trọng như những lá bài Tarot thủ công.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 2 — TRẢI BÀI THIÊN THỂ (INTERACTIVE 3D ORACLE CARDS)
+           ==================================================================== -->
+      <section class="content-section" id="la-bai-thien-the">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="eyebrow">✦ TRẢI BÀI THIÊN THỂ TƯƠNG TÁC ✦</div>
+            <h2 class="section-title">
+              Lắng Nghe <span class="gold-shimmer-text">Thông Điệp Vì Sao</span>
+            </h2>
+            <p class="section-subtitle">
+              Rê chuột để cảm nhận ánh nhũ vàng chuyển động trên từng lá bài và chạm để lật mở lời nhắn dành riêng cho khoảnh khắc hôm nay.
+            </p>
+            <div class="celestial-divider" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#E8C36A">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="oracle-grid reveal" id="oracleGrid">
+            <!-- Card 1: Nguyệt Ảnh -->
+            <div class="oracle-slot">
+              <div class="oracle-card" tabindex="0" role="button" aria-pressed="false" aria-label="Lật lá bài I: Nguyệt Ảnh">
+                <div class="card-glare" aria-hidden="true"></div>
+                <!-- Back -->
+                <div class="oracle-face oracle-back">
+                  <div class="oracle-frame-inner"></div>
+                  <span class="oracle-back-numeral">✦ I ✦</span>
+                  <svg class="oracle-back-art" viewBox="0 0 200 260" fill="none">
+                    <circle cx="100" cy="130" r="74" stroke="#E8C36A" stroke-width="1" stroke-dasharray="3 4" opacity="0.7" />
+                    <circle cx="100" cy="130" r="56" stroke="#E8C36A" stroke-width="1.2" />
+                    <polygon points="100,44 166,172 34,172" stroke="#F8E2A6" stroke-width="0.8" opacity="0.55" />
+                    <polygon points="100,216 34,88 166,88" stroke="#F8E2A6" stroke-width="0.8" opacity="0.55" />
+                    <path d="M110 96 C92 98, 80 113, 82 132 C84 148, 98 160, 114 159 C104 166, 89 166, 78 156 C65 144, 65 122, 77 108 C86 98, 99 94, 110 96 Z" fill="#E8C36A" />
+                    <path d="M118 118 L120 124 L126 126 L120 128 L118 134 L116 128 L110 126 L116 124 Z" fill="#FDF0C4" />
+                    <line x1="100" y1="20" x2="100" y2="54" stroke="#E8C36A" stroke-width="0.9" />
+                    <line x1="100" y1="206" x2="100" y2="240" stroke="#E8C36A" stroke-width="0.9" />
+                  </svg>
+                  <span class="oracle-back-cta">Chạm Để Lật Mở</span>
+                </div>
+                <!-- Front -->
+                <div class="oracle-face oracle-front">
+                  <div class="oracle-frame-inner"></div>
+                  <span class="oracle-front-tag">LÁ BÀI I • TRỰC GIÁC</span>
+                  <svg class="oracle-emblem" viewBox="0 0 120 120" fill="none">
+                    <circle cx="60" cy="60" r="46" stroke="#E8C36A" stroke-width="1" stroke-dasharray="2 4" />
+                    <path d="M72 28 C52 30, 38 46, 40 66 C42 84, 58 96, 76 94 C64 102, 46 101, 34 89 C20 75, 20 51, 34 36 C44 26, 59 23, 72 28 Z" fill="url(#moonGoldFoil)" />
+                    <path d="M80 48 L82.5 55 L89.5 57.5 L82.5 60 L80 67 L77.5 60 L70.5 57.5 L77.5 55 Z" fill="#FDF0C4" />
+                    <circle cx="72" cy="76" r="2.2" fill="#E8C36A" />
+                  </svg>
+                  <div>
+                    <h3 class="oracle-title">Nguyệt Ảnh</h3>
+                    <div class="oracle-en">The Crescent</div>
+                    <p class="oracle-message">
+                      Hãy chậm lại giữa dòng chảy vội vã. Câu trả lời bạn tìm kiếm đang lặng lẽ tỏa sáng nơi trực giác sâu thẳm bên trong.
+                    </p>
+                  </div>
+                  <span class="oracle-motif">☾ Biểu tượng: Trăng Khuyết Bạc</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Nhật Quang -->
+            <div class="oracle-slot">
+              <div class="oracle-card" tabindex="0" role="button" aria-pressed="false" aria-label="Lật lá bài II: Nhật Quang">
+                <div class="card-glare" aria-hidden="true"></div>
+                <!-- Back -->
+                <div class="oracle-face oracle-back">
+                  <div class="oracle-frame-inner"></div>
+                  <span class="oracle-back-numeral">✦ II ✦</span>
+                  <svg class="oracle-back-art" viewBox="0 0 200 260" fill="none">
+                    <circle cx="100" cy="130" r="74" stroke="#E8C36A" stroke-width="1" stroke-dasharray="3 4" opacity="0.7" />
+                    <circle cx="100" cy="130" r="52" stroke="#E8C36A" stroke-width="1.2" />
+                    <g stroke="#E8C36A" stroke-width="1.1">
+                      <line x1="100" y1="36" x2="100" y2="224" />
+                      <line x1="30" y1="130" x2="170" y2="130" />
+                      <line x1="50" y1="80" x2="150" y2="180" />
+                      <line x1="150" y1="80" x2="50" y2="180" />
+                    </g>
+                    <circle cx="100" cy="130" r="22" fill="#0F1C3A" stroke="#F8E2A6" stroke-width="1.4" />
+                    <circle cx="100" cy="130" r="9" fill="#E8C36A" />
+                  </svg>
+                  <span class="oracle-back-cta">Chạm Để Lật Mở</span>
+                </div>
+                <!-- Front -->
+                <div class="oracle-face oracle-front">
+                  <div class="oracle-frame-inner"></div>
+                  <span class="oracle-front-tag">LÁ BÀI II • TÁI SINH</span>
+                  <svg class="oracle-emblem" viewBox="0 0 120 120" fill="none">
+                    <g stroke="#E8C36A" stroke-width="1.4" stroke-linecap="round">
+                      <line x1="60" y1="10" x2="60" y2="30" />
+                      <line x1="60" y1="90" x2="60" y2="110" />
+                      <line x1="10" y1="60" x2="30" y2="60" />
+                      <line x1="90" y1="60" x2="110" y2="60" />
+                      <line x1="24" y1="24" x2="38" y2="38" />
+                      <line x1="82" y1="82" x2="96" y2="96" />
+                      <line x1="96" y1="24" x2="82" y2="38" />
+                      <line x1="38" y1="82" x2="24" y2="96" />
+                    </g>
+                    <circle cx="60" cy="60" r="24" fill="url(#moonGoldFoil)" />
+                    <circle cx="60" cy="60" r="33" stroke="#FDF0C4" stroke-width="0.9" stroke-dasharray="3 4" />
+                  </svg>
+                  <div>
+                    <h3 class="oracle-title">Nhật Quang</h3>
+                    <div class="oracle-en">The Solar Crown</div>
+                    <p class="oracle-message">
+                      Nguồn cảm hứng rực rỡ đang thức giấc. Đừng ngần ngại bước ra khỏi vùng an toàn để lan tỏa sắc màu riêng của chính bạn.
+                    </p>
+                  </div>
+                  <span class="oracle-motif">☀ Biểu tượng: Vương Miện Thái Dương</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Tinh Tú -->
+            <div class="oracle-slot">
+              <div class="oracle-card" tabindex="0" role="button" aria-pressed="false" aria-label="Lật lá bài III: Tinh Tú">
+                <div class="card-glare" aria-hidden="true"></div>
+                <!-- Back -->
+                <div class="oracle-face oracle-back">
+                  <div class="oracle-frame-inner"></div>
+                  <span class="oracle-back-numeral">✦ III ✦</span>
+                  <svg class="oracle-back-art" viewBox="0 0 200 260" fill="none">
+                    <rect x="44" y="46" width="112" height="168" rx="56" stroke="#E8C36A" stroke-width="1.1" />
+                    <rect x="54" y="56" width="92" height="148" rx="46" stroke="#E8C36A" stroke-width="0.7" stroke-dasharray="3 3" />
+                    <path d="M100 72 L108 118 L150 130 L108 142 L100 188 L92 142 L50 130 L92 118 Z" fill="url(#moonGoldFoil)" opacity="0.9" />
+                    <circle cx="100" cy="130" r="32" stroke="#FDF0C4" stroke-width="0.8" />
+                  </svg>
+                  <span class="oracle-back-cta">Chạm Để Lật Mở</span>
+                </div>
+                <!-- Front -->
+                <div class="oracle-face oracle-front">
+                  <div class="oracle-frame-inner"></div>
+                  <span class="oracle-front-tag">LÁ BÀI III • KHAI SÁNG</span>
+                  <svg class="oracle-emblem" viewBox="0 0 120 120" fill="none">
+                    <circle cx="60" cy="60" r="36" stroke="#E8C36A" stroke-width="1" />
+                    <path d="M60 12 L66 50 L104 60 L66 70 L60 108 L54 70 L16 60 L54 50 Z" fill="url(#moonGoldFoil)" />
+                    <line x1="28" y1="28" x2="92" y2="92" stroke="#FDF0C4" stroke-width="1" opacity="0.75" />
+                    <line x1="92" y1="28" x2="28" y2="92" stroke="#FDF0C4" stroke-width="1" opacity="0.75" />
+                    <circle cx="60" cy="60" r="6" fill="#FFF9E2" />
+                  </svg>
+                  <div>
+                    <h3 class="oracle-title">Tinh Tú</h3>
+                    <div class="oracle-en">The Starburst</div>
+                    <p class="oracle-message">
+                      Những mảnh ghép tưởng như ngẫu nhiên đang kết nối thành một chòm sao rõ nét. Tin tưởng vào hành trình phía trước.
+                    </p>
+                  </div>
+                  <span class="oracle-motif">✦ Biểu tượng: Sao Bắc Đẩu</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="oracle-controls reveal">
+            <button class="btn btn-outline" id="shuffleOracleBtn" type="button">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+              <span>Xáo &amp; Lật Lại</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 3 — TRIỂN LÃM THIÊN THỂ (EDITORIAL ART SHOWCASE)
+           ==================================================================== -->
+      <section class="content-section" id="bo-suu-tap">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="eyebrow">✦ TRIỂN LÃM THIÊN THỂ ✦</div>
+            <h2 class="section-title">
+              Bộ Sưu Tập <span class="gold-shimmer-text">Chàm &amp; Ánh Kim</span>
+            </h2>
+            <p class="section-subtitle">
+              Ba tác phẩm khái niệm cùng ngôn ngữ tạo hình — chạm vào từng khung tranh để chiêm ngưỡng kích thước lớn và ghi chú bố cục.
+            </p>
+            <div class="celestial-divider" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#E8C36A">
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="12" cy="12" r="8" fill="none" stroke="#E8C36A" stroke-width="1.2" stroke-dasharray="2 3" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="gallery-grid reveal">
+            <!-- Exhibit 1: Mèo Nhật Thực -->
+            <article class="gallery-card" tabindex="0" data-exhibit="0">
+              <div class="gallery-frame art-bg-eclipse">
+                <svg viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Solar Eclipse Halo -->
+                  <circle cx="130" cy="116" r="76" stroke="#E8C36A" stroke-width="1" stroke-dasharray="3 5" opacity="0.7" />
+                  <circle cx="130" cy="116" r="58" fill="url(#moonGoldFoil)" opacity="0.88" />
+                  <circle cx="130" cy="116" r="49" fill="#101D3D" />
+                  <!-- Radiating Fine Sun Needles -->
+                  <g stroke="#FDF0C4" stroke-width="0.9" opacity="0.8">
+                    <line x1="130" y1="22" x2="130" y2="54" />
+                    <line x1="130" y1="178" x2="130" y2="206" />
+                    <line x1="36" y1="116" x2="68" y2="116" />
+                    <line x1="192" y1="116" x2="224" y2="116" />
+                    <line x1="62" y1="48" x2="84" y2="70" />
+                    <line x1="198" y1="48" x2="176" y2="70" />
+                  </g>
+                  <!-- Cat Silhouette Sitting Inside Eclipse -->
+                  <path d="M98 112 L94 74 L118 94 C126 91, 134 91, 142 94 L166 74 L162 112 C168 128, 162 146, 150 156 C164 186, 168 220, 162 246 L98 246 C92 220, 96 186, 110 156 C98 146, 92 128, 98 112 Z" fill="#1D3465" stroke="#E8C36A" stroke-width="1.2" />
+                  <!-- Closed Golden Eyes & Forehead Star -->
+                  <path d="M130 98 L132 106 L140 108 L132 110 L130 118 L128 110 L120 108 L128 106 Z" fill="#FFF3C4" />
+                  <path d="M108 126 Q117 132 124 127" stroke="#FDF0C4" stroke-width="1.4" stroke-linecap="round" />
+                  <path d="M136 127 Q143 132 152 126" stroke="#FDF0C4" stroke-width="1.4" stroke-linecap="round" />
+                  <!-- Sweeping Tail -->
+                  <path d="M162 238 C196 238, 212 214, 198 196 C188 184, 172 192, 174 204" stroke="#E8C36A" stroke-width="1.4" stroke-linecap="round" fill="none" />
+                </svg>
+                <span class="gallery-zoom-badge">✦ Xem Chi Tiết</span>
+              </div>
+              <div class="gallery-body">
+                <span class="gallery-code">Tác Phẩm 01 • 2026</span>
+                <h3 class="gallery-title">Mèo Nhật Thực</h3>
+                <p class="gallery-desc">
+                  Khoảnh khắc giao thoa giữa nhật thực toàn phần và dáng ngồi thiền định của linh thú đêm.
+                </p>
+                <div class="mini-palette" aria-label="Bảng màu tác phẩm">
+                  <span class="mini-dot" style="background:#101D3D"></span>
+                  <span class="mini-dot" style="background:#1D3465"></span>
+                  <span class="mini-dot" style="background:#E8C36A"></span>
+                  <span class="mini-dot" style="background:#FDF0C4"></span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Exhibit 2: Bản Đồ Sao Cổ -->
+            <article class="gallery-card" tabindex="0" data-exhibit="1">
+              <div class="gallery-frame art-bg-starchart">
+                <svg viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="20" y="20" width="220" height="240" rx="110" stroke="#E8C36A" stroke-width="1" opacity="0.65" />
+                  <circle cx="130" cy="140" r="82" stroke="#E8C36A" stroke-width="1.1" />
+                  <circle cx="130" cy="140" r="56" stroke="#FDF0C4" stroke-width="0.7" stroke-dasharray="3 4" />
+                  <ellipse cx="130" cy="140" rx="82" ry="30" stroke="#E8C36A" stroke-width="0.8" transform="rotate(-24 130 140)" opacity="0.75" />
+                  <ellipse cx="130" cy="140" rx="82" ry="30" stroke="#E8C36A" stroke-width="0.8" transform="rotate(24 130 140)" opacity="0.75" />
+                  <!-- Constellation Connected Nodes -->
+                  <polyline points="82,110 112,92 146,108 176,94 162,152 126,174 88,158 82,110" stroke="#FDF0C4" stroke-width="1.1" opacity="0.9" />
+                  <circle cx="82" cy="110" r="3.5" fill="#FDF0C4" />
+                  <circle cx="112" cy="92" r="4.2" fill="#E8C36A" />
+                  <circle cx="146" cy="108" r="3.2" fill="#FDF0C4" />
+                  <circle cx="176" cy="94" r="4.5" fill="#E8C36A" />
+                  <circle cx="162" cy="152" r="3.2" fill="#FDF0C4" />
+                  <circle cx="126" cy="174" r="4" fill="#E8C36A" />
+                  <circle cx="88" cy="158" r="3" fill="#FDF0C4" />
+                  <!-- Top & Bottom Moon Phases -->
+                  <path d="M134 36 C126 37, 122 44, 124 51 C126 57, 132 60, 138 58 C131 62, 122 59, 119 52 C116 44, 121 36, 130 35 Z" fill="#E8C36A" />
+                  <circle cx="130" cy="232" r="8" fill="#E8C36A" opacity="0.85" />
+                  <circle cx="104" cy="232" r="5" stroke="#E8C36A" stroke-width="1" />
+                  <circle cx="156" cy="232" r="5" stroke="#E8C36A" stroke-width="1" />
+                </svg>
+                <span class="gallery-zoom-badge">✦ Xem Chi Tiết</span>
+              </div>
+              <div class="gallery-body">
+                <span class="gallery-code">Tác Phẩm 02 • 2026</span>
+                <h3 class="gallery-title">Bản Đồ Sao Cổ</h3>
+                <p class="gallery-desc">
+                  Quỹ đạo thiên văn bằng nét khắc mảnh ánh kim kết nối các chòm sao trên nền chàm loang.
+                </p>
+                <div class="mini-palette" aria-label="Bảng màu tác phẩm">
+                  <span class="mini-dot" style="background:#1D3564"></span>
+                  <span class="mini-dot" style="background:#4E73A8"></span>
+                  <span class="mini-dot" style="background:#DFB152"></span>
+                  <span class="mini-dot" style="background:#F4ECE0"></span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Exhibit 3: Giấc Mơ Chàm Vàng -->
+            <article class="gallery-card" tabindex="0" data-exhibit="2">
+              <div class="gallery-frame art-bg-reverie">
+                <svg viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Dreamy Layered Watercolor Clouds & Golden Horizon -->
+                  <circle cx="130" cy="118" r="64" fill="url(#moonGoldFoil)" opacity="0.92" />
+                  <path d="M36 168 Q84 134 130 156 T224 148 L224 246 L36 246 Z" fill="#1D3464" opacity="0.85" />
+                  <path d="M36 198 Q96 172 144 196 T224 186 L224 246 L36 246 Z" fill="#112044" opacity="0.92" />
+                  <!-- Delicate Golden Arch & Hanging Stars -->
+                  <path d="M46 246 L46 118 A84 84 0 0 1 214 118 L214 246" stroke="#FDF0C4" stroke-width="1.3" />
+                  <line x1="130" y1="34" x2="130" y2="82" stroke="#1B2E59" stroke-width="1" />
+                  <path d="M130 78 L133 88 L143 91 L133 94 L130 104 L127 94 L117 91 L127 88 Z" fill="#1B2E59" />
+                  <!-- Shimmering Reflections on Water -->
+                  <line x1="106" y1="204" x2="154" y2="204" stroke="#E8C36A" stroke-width="1.4" stroke-linecap="round" />
+                  <line x1="114" y1="216" x2="146" y2="216" stroke="#FDF0C4" stroke-width="1.1" stroke-linecap="round" />
+                  <line x1="122" y1="228" x2="138" y2="228" stroke="#E8C36A" stroke-width="1" stroke-linecap="round" />
+                  <circle cx="80" cy="96" r="2.6" fill="#1B2E59" opacity="0.6" />
+                  <circle cx="182" cy="84" r="3" fill="#FFF8DB" />
+                </svg>
+                <span class="gallery-zoom-badge">✦ Xem Chi Tiết</span>
+              </div>
+              <div class="gallery-body">
+                <span class="gallery-code">Tác Phẩm 03 • 2026</span>
+                <h3 class="gallery-title">Giấc Mơ Chàm Vàng</h3>
+                <p class="gallery-desc">
+                  Bản giao hưởng giữa sắc giấy kem cổ điển, vầng trăng dát vàng và làn sóng chàm tĩnh lặng.
+                </p>
+                <div class="mini-palette" aria-label="Bảng màu tác phẩm">
+                  <span class="mini-dot" style="background:#F4ECE0"></span>
+                  <span class="mini-dot" style="background:#DFB152"></span>
+                  <span class="mini-dot" style="background:#5273A6"></span>
+                  <span class="mini-dot" style="background:#112044"></span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================================================================
+         FOOTER
+         ====================================================================== -->
+    <footer>
+      <div class="container">
+        <div class="footer-divider" aria-hidden="true">
+          <svg width="56" height="22" viewBox="0 0 56 22" fill="none">
+            <path d="M10 11L12 14L15 15L12 16L10 19L8 16L5 15L8 14L10 11Z" fill="#E8C36A" opacity="0.7" />
+            <path d="M31 3C26.5 3.6 23.4 7.8 24 12.3C24.5 16.3 28 19.3 32 19.3C33.1 19.3 34.2 19 35.1 18.5C33.2 20.8 30.3 22 27.1 21.8C21.6 21.4 17.3 16.7 17.6 11.2C18 5.8 22.5 1.6 27.9 1.7C29 1.7 30 1.9 31 2.3V3Z" fill="#E8C36A" />
+            <path d="M46 11L48 14L51 15L48 16L46 19L44 16L41 15L44 14L46 11Z" fill="#E8C36A" opacity="0.7" />
+          </svg>
+        </div>
+        <p class="footer-quote">
+          “Giữa nền giấy loang màu đêm và ánh nhũ vàng mong manh, mỗi vì sao đều giữ cho riêng mình một giấc mơ dịu dàng.”
+        </p>
+        <p class="footer-credit">
+          LUNA FELIS • Ý tưởng giao diện nghệ thuật lấy cảm hứng từ Celestial Watercolor &amp; Gold Foil Art
+        </p>
+        <button class="back-to-top" id="backToTopBtn" type="button">
+          <span>✦ Trở Về Bầu Trời Sao ↑</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       LIGHTBOX MODAL FOR GALLERY EXHIBITS
+       ======================================================================== -->
+  <div class="modal-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Đóng cửa sổ chi tiết">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="modal-artwork" id="modalArtwork"></div>
+      <div class="modal-info">
+        <span class="eyebrow" id="modalCode" style="margin-bottom:0.5rem;"></span>
+        <h3 class="section-title" id="modalTitle" style="font-size:2.1rem; margin-bottom:0.65rem;"></h3>
+        <p id="modalDesc" style="font-size:0.92rem; color:var(--text-secondary);"></p>
+        <div class="modal-notes" id="modalNotes"></div>
+        <div style="font-size:0.74rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-muted);">
+          Bảng Màu Tác Phẩm (Chạm Để Sao Chép)
+        </div>
+        <div class="modal-colors" id="modalColors"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Golden Toast Notification -->
+  <div class="toast" id="goldenToast" role="status" aria-live="polite">
+    <span>✦</span>
+    <span id="toastText">Đã sao chép mã màu</span>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT — CANVAS STARDUST, AUDIO CHIMES, 3D ORACLE & INTERACTIONS
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. WEB AUDIO API MYSTICAL PENTATONIC CHIME ENGINE (Muted by default)
+         ---------------------------------------------------------------------- */
+      let audioCtx = null;
+      let soundEnabled = false;
+      // Celestial D-major pentatonic frequencies (D5, E5, F#5, A5, B5, D6)
+      const pentatonicNotes = [587.33, 659.25, 739.99, 880.0, 987.77, 1174.66];
+
+      function playChime(noteIndex) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          const now = audioCtx.currentTime;
+          const freq = pentatonicNotes[(noteIndex ?? Math.floor(Math.random() * pentatonicNotes.length)) % pentatonicNotes.length];
+
+          // Main bell tone (sine) + airy shimmer harmonic (triangle)
+          const osc1 = audioCtx.createOscillator();
+          const osc2 = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, now);
+
+          osc2.type = 'triangle';
+          osc2.frequency.setValueAtTime(freq * 2, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.065, now + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
+
+          osc1.connect(gain);
+          osc2.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + 1.5);
+          osc2.stop(now + 1.5);
+        } catch (err) {
+          // Silently ignore audio errors on restricted devices
+        }
+      }
+
+      const soundToggleBtn = document.getElementById('soundToggle');
+      const soundOffIcon = document.getElementById('soundOffIcon');
+      const soundOnIcon = document.getElementById('soundOnIcon');
+
+      soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundToggleBtn.setAttribute('aria-pressed', String(soundEnabled));
+        soundToggleBtn.classList.toggle('sound-on', soundEnabled);
+        soundOffIcon.style.display = soundEnabled ? 'none' : 'block';
+        soundOnIcon.style.display = soundEnabled ? 'block' : 'none';
+        if (soundEnabled) {
+          playChime(0);
+          setTimeout(() => playChime(3), 130);
+          showToast('Đã bật chuông gió thiên thể ♪');
+        } else {
+          showToast('Đã tắt âm thanh');
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         2. DUAL THEME SWITCHER (Midnight Celestial <-> Vintage Parchment)
+         ---------------------------------------------------------------------- */
+      const rootEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggle');
+      const themeLabel = document.getElementById('themeLabel');
+      const themeIconMoon = document.getElementById('themeIconMoon');
+      const themeIconSun = document.getElementById('themeIconSun');
+
+      let currentTheme = 'midnight';
+
+      function applyTheme(theme) {
+        currentTheme = theme;
+        rootEl.setAttribute('data-theme', theme);
+        const isParchment = theme === 'parchment';
+        themeLabel.textContent = isParchment ? 'Đêm Thiên Thể' : 'Giấy Màu Nước';
+        themeIconMoon.style.display = isParchment ? 'none' : 'block';
+        themeIconSun.style.display = isParchment ? 'block' : 'none';
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        const nextTheme = currentTheme === 'midnight' ? 'parchment' : 'midnight';
+        applyTheme(nextTheme);
+        playChime(nextTheme === 'parchment' ? 4 : 1);
+        showToast(
+          nextTheme === 'parchment'
+            ? 'Không gian Giấy Màu Nước cổ điển'
+            : 'Không gian Đêm Thiên Thể lấp lánh'
+        );
+      });
+
+      /* ----------------------------------------------------------------------
+         3. GOLDEN TOAST & CLIPBOARD COPY (iFrame-safe)
+         ---------------------------------------------------------------------- */
+      const toastEl = document.getElementById('goldenToast');
+      const toastText = document.getElementById('toastText');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastText.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2500);
+      }
+
+      function copyHexCode(hex, label) {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = hex;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          playChime(5);
+          showToast(`Đã sao chép ${label ? label + ' ' : ''}(${hex})`);
+        } catch (err) {
+          showToast(`Mã màu: ${hex}`);
+        }
+      }
+
+      // Bind Swatch Copy Buttons
+      document.querySelectorAll('.swatch-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          copyHexCode(card.dataset.hex, card.dataset.name);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         4. NAVIGATION & SCROLL REVEAL
+         ---------------------------------------------------------------------- */
+      const navbar = document.getElementById('navbar');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+      const navAnchors = document.querySelectorAll('.nav-links a');
+      const sections = document.querySelectorAll('main section[id]');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = mobileNavDrawer.classList.toggle('open');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      mobileNavDrawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileNavDrawer.classList.remove('open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 24);
+
+        // Highlight active nav link
+        let activeId = 'khoi-nguyen';
+        sections.forEach((sec) => {
+          const top = sec.offsetTop - 160;
+          if (window.scrollY >= top) {
+            activeId = sec.id;
+          }
+        });
+        navAnchors.forEach((a) => {
+          a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`);
+        });
+      }, { passive: true });
+
+      // Smooth Scroll Reveal with IntersectionObserver
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+
+      // Back to Top
+      document.getElementById('backToTopBtn').addEventListener('click', () => {
+        playChime(5);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Hero CTA chimes
+      document.querySelectorAll('[data-chime]').forEach((el) => {
+        el.addEventListener('click', () => playChime(Number(el.dataset.chime)));
+      });
+
+      /* ----------------------------------------------------------------------
+         5. INTERACTIVE 3D ORACLE CARDS (Tilt + Metallic Glare + Flip + Shuffle)
+         ---------------------------------------------------------------------- */
+      const oracleCards = document.querySelectorAll('.oracle-card');
+      const oracleSlots = document.querySelectorAll('.oracle-slot');
+      const shuffleBtn = document.getElementById('shuffleOracleBtn');
+
+      oracleCards.forEach((card, idx) => {
+        const glare = card.querySelector('.card-glare');
+
+        // 3D Tilt & Dynamic Gold Glare on Pointer Move
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width;
+          const y = (e.clientY - rect.top) / rect.height;
+
+          const rotateX = (0.5 - y) * 14;
+          const rotateY = (x - 0.5) * 16;
+          const baseFlip = card.classList.contains('flipped') ? 180 : 0;
+
+          card.style.transition = 'transform 0.12s ease-out';
+          card.style.transform = `rotateY(${baseFlip + rotateY}deg) rotateX(${rotateX}deg) scale(1.02)`;
+
+          if (glare) {
+            glare.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+            glare.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+          }
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transition = 'transform 0.75s cubic-bezier(0.23, 1, 0.32, 1)';
+          card.style.transform = card.classList.contains('flipped') ? 'rotateY(180deg)' : '';
+        });
+
+        // Flip on Click or Enter/Space
+        function toggleFlip() {
+          const flipped = card.classList.toggle('flipped');
+          card.setAttribute('aria-pressed', String(flipped));
+          card.style.transition = 'transform 0.85s cubic-bezier(0.23, 1, 0.32, 1)';
+          card.style.transform = flipped ? 'rotateY(180deg)' : '';
+          playChime(flipped ? idx + 2 : 0);
+        }
+
+        card.addEventListener('click', toggleFlip);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleFlip();
+          }
+        });
+      });
+
+      // Shuffle & Reset Oracle Cards
+      shuffleBtn.addEventListener('click', () => {
+        playChime(1);
+        setTimeout(() => playChime(3), 120);
+        setTimeout(() => playChime(5), 240);
+
+        oracleCards.forEach((card) => {
+          card.classList.remove('flipped');
+          card.setAttribute('aria-pressed', 'false');
+          card.style.transform = '';
+        });
+
+        oracleSlots.forEach((slot) => slot.classList.add('shuffling'));
+
+        setTimeout(() => {
+          const grid = document.getElementById('oracleGrid');
+          const slotsArr = Array.from(grid.children);
+          for (let i = slotsArr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            grid.appendChild(slotsArr[j]);
+          }
+          oracleSlots.forEach((slot) => slot.classList.remove('shuffling'));
+          showToast('Đã xáo lại 3 lá bài thiên thể ✦');
+        }, 420);
+      });
+
+      /* ----------------------------------------------------------------------
+         6. EDITORIAL GALLERY LIGHTBOX MODAL
+         ---------------------------------------------------------------------- */
+      const exhibitsData = [
+        {
+          code: 'Tác Phẩm 01 • Celestial Study',
+          title: 'Mèo Nhật Thực',
+          bgClass: 'art-bg-eclipse',
+          desc: 'Sự tương phản giữa vòng hào quang nhật thực dát vàng rực rỡ và bóng dáng trầm mặc của chú mèo màu chàm cổ điển.',
+          notes: 'Ghi chú bố cục: Trục đối xứng hoàn hảo nhấn mạnh vào sự tĩnh lặng. Vầng hào quang sử dụng nét đứt thiên văn kết hợp mảng vàng ánh kim để hút ánh nhìn vào trung tâm.',
+          colors: [
+            { name: 'Đêm Nhật Thực', hex: '#101D3D' },
+            { name: 'Chàm Sâu', hex: '#1D3465' },
+            { name: 'Vàng Thái Dương', hex: '#E8C36A' },
+            { name: 'Ánh Trắng Sao', hex: '#FDF0C4' }
+          ]
+        },
+        {
+          code: 'Tác Phẩm 02 • Astrolabe Geometry',
+          title: 'Bản Đồ Sao Cổ',
+          bgClass: 'art-bg-starchart',
+          desc: 'Cảm hứng từ những trang bản đồ chiêm tinh thời Phục Hưng, nơi các chòm sao được nối bằng chỉ vàng thanh mảnh trên nền màu nước xanh thẫm.',
+          notes: 'Ghi chú bố cục: Vòm cung elip giao cắt tạo nhịp điệu chuyển động của vũ trụ, cân bằng giữa các pha trăng khuyết trên đỉnh và trăng tròn phía chân tranh.',
+          colors: [
+            { name: 'Chàm Thiên Văn', hex: '#1D3564' },
+            { name: 'Xanh Loang Sương', hex: '#4E73A8' },
+            { name: 'Nhũ Vàng Cổ', hex: '#DFB152' },
+            { name: 'Giấy Kem', hex: '#F4ECE0' }
+          ]
+        },
+        {
+          code: 'Tác Phẩm 03 • Watercolor Horizon',
+          title: 'Giấc Mơ Chàm Vàng',
+          bgClass: 'art-bg-reverie',
+          desc: 'Khoảnh khắc giao mùa giữa giấy màu nước sáng ấm và mặt biển đêm xanh chàm, phản chiếu ánh vàng dịu dàng dưới vòm cửa cổ điển.',
+          notes: 'Ghi chú bố cục: Kỹ thuật chuyển sắc từ sáng kem sang xanh chàm giúp tái hiện đúng chất liệu loang tự nhiên của màu nước (wet-on-wet wash).',
+          colors: [
+            { name: 'Giấy Màu Nước', hex: '#F4ECE0' },
+            { name: 'Vàng Dát Lá', hex: '#DFB152' },
+            { name: 'Xanh Sương Mờ', hex: '#5273A6' },
+            { name: 'Chàm Đáy Biển', hex: '#112044' }
+          ]
+        }
+      ];
+
+      const modalBackdrop = document.getElementById('galleryModal');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const modalArtwork = document.getElementById('modalArtwork');
+      const modalCode = document.getElementById('modalCode');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDesc = document.getElementById('modalDesc');
+      const modalNotes = document.getElementById('modalNotes');
+      const modalColors = document.getElementById('modalColors');
+
+      function openGalleryModal(index, sourceCard) {
+        const data = exhibitsData[index];
+        if (!data) return;
+
+        const svgClone = sourceCard.querySelector('.gallery-frame svg').cloneNode(true);
+        modalArtwork.className = `modal-artwork ${data.bgClass}`;
+        modalArtwork.innerHTML = '';
+        modalArtwork.appendChild(svgClone);
+
+        modalCode.textContent = `✦ ${data.code} ✦`;
+        modalTitle.textContent = data.title;
+        modalDesc.textContent = data.desc;
+        modalNotes.textContent = data.notes;
+
+        modalColors.innerHTML = '';
+        data.colors.forEach((c) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'modal-color-chip';
+          chip.innerHTML = `<span class="mini-dot" style="background:${c.hex}; width:12px; height:12px;"></span><span>${c.name} (${c.hex})</span>`;
+          chip.addEventListener('click', () => copyHexCode(c.hex, c.name));
+          modalColors.appendChild(chip);
+        });
+
+        modalBackdrop.classList.add('open');
+        modalBackdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        playChime(3);
+      }
+
+      function closeGalleryModal() {
+        modalBackdrop.classList.remove('open');
+        modalBackdrop.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.gallery-card').forEach((card) => {
+        const idx = Number(card.dataset.exhibit);
+        card.addEventListener('click', () => openGalleryModal(idx, card));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openGalleryModal(idx, card);
+          }
+        });
+      });
+
+      modalCloseBtn.addEventListener('click', closeGalleryModal);
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeGalleryModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) {
+          closeGalleryModal();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         7. FULL-SCREEN INTERACTIVE CELESTIAL CANVAS
+            (Watercolor Nebulae + Twinkling Stars + Stardust Trail + Click Ripples)
+         ---------------------------------------------------------------------- */
+      const canvas = document.getElementById('celestial-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const pointer = { x: -999, y: -999, active: false };
+      let stars = [];
+      let nebulae = [];
+      let trailParticles = [];
+      let ripples = [];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initScene();
+      }
+
+      function initScene() {
+        // Soft Watercolor Wash Clouds
+        nebulae = [
+          { x: width * 0.18, y: height * 0.22, r: Math.max(width, height) * 0.34, vx: 0.12, vy: 0.06, hue: 'indigo' },
+          { x: width * 0.78, y: height * 0.32, r: Math.max(width, height) * 0.30, vx: -0.1, vy: 0.08, hue: 'cerulean' },
+          { x: width * 0.52, y: height * 0.78, r: Math.max(width, height) * 0.36, vx: 0.08, vy: -0.07, hue: 'gold' }
+        ];
+
+        // Multi-layered Twinkling Stars
+        const starCount = Math.min(110, Math.max(48, Math.floor((width * height) / 14500)));
+        stars = [];
+        for (let i = 0; i < starCount; i++) {
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.9 + 0.55,
+            baseAlpha: Math.random() * 0.55 + 0.25,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.022 + 0.008,
+            vx: (Math.random() - 0.5) * 0.12,
+            vy: (Math.random() - 0.5) * 0.12,
+            isGold: Math.random() > 0.36,
+            isDiamond: Math.random() > 0.84
+          });
+        }
+      }
+
+      function spawnStardust(x, y, count = 2, burst = false) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = burst ? (Math.random() * 2.8 + 0.8) : (Math.random() * 0.7 + 0.15);
+          trailParticles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (burst ? 0.2 : 0.25),
+            size: burst ? (Math.random() * 2.6 + 1.2) : (Math.random() * 1.8 + 0.7),
+            life: 1,
+            decay: burst ? (Math.random() * 0.02 + 0.014) : (Math.random() * 0.024 + 0.018),
+            isStar: burst && Math.random() > 0.45
+          });
+        }
+        // Cap particles for smooth 60fps
+        if (trailParticles.length > 160) {
+          trailParticles.splice(0, trailParticles.length - 160);
+        }
+      }
+
+      function spawnRipple(x, y) {
+        ripples.push({
+          x,
+          y,
+          r: 6,
+          maxR: 92,
+          alpha: 0.72
+        });
+        spawnStardust(x, y, 14, true);
+      }
+
+      // Pointer & Touch Events for Shimmering Interaction
+      let lastTrailTime = 0;
+      window.addEventListener('mousemove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+
+        const now = performance.now();
+        if (now - lastTrailTime > 26) {
+          spawnStardust(pointer.x, pointer.y, 1, false);
+          lastTrailTime = now;
+        }
+      }, { passive: true });
+
+      window.addEventListener('mouseleave', () => {
+        pointer.active = false;
+      });
+
+      window.addEventListener('click', (e) => {
+        spawnRipple(e.clientX, e.clientY);
+        // Play gentle background star note only if clicking empty canvas area
+        const interactive = e.target.closest('button, a, .oracle-card, .gallery-card, .modal-dialog');
+        if (!interactive) {
+          playChime();
+        }
+      });
+
+      window.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) {
+          spawnRipple(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      function drawFourPointStar(x, y, size, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x, y - size * 2.2);
+        ctx.quadraticCurveTo(x, y, x + size * 2.2, y);
+        ctx.quadraticCurveTo(x, y, x, y + size * 2.2);
+        ctx.quadraticCurveTo(x, y, x - size * 2.2, y);
+        ctx.quadraticCurveTo(x, y, x, y - size * 2.2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animateCanvas() {
+        ctx.clearRect(0, 0, width, height);
+        const isParchment = currentTheme === 'parchment';
+
+        // 1. Drifting Watercolor Wash Clouds
+        nebulae.forEach((n) => {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < -n.r * 0.4 || n.x > width + n.r * 0.4) n.vx *= -1;
+          if (n.y < -n.r * 0.4 || n.y > height + n.r * 0.4) n.vy *= -1;
+
+          const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r);
+          if (isParchment) {
+            if (n.hue === 'indigo') {
+              grad.addColorStop(0, 'rgba(78, 115, 168, 0.13)');
+            } else if (n.hue === 'cerulean') {
+              grad.addColorStop(0, 'rgba(126, 160, 203, 0.12)');
+            } else {
+              grad.addColorStop(0, 'rgba(223, 177, 82, 0.14)');
+            }
+            grad.addColorStop(1, 'rgba(245, 239, 228, 0)');
+          } else {
+            if (n.hue === 'indigo') {
+              grad.addColorStop(0, 'rgba(54, 91, 160, 0.22)');
+            } else if (n.hue === 'cerulean') {
+              grad.addColorStop(0, 'rgba(78, 115, 168, 0.18)');
+            } else {
+              grad.addColorStop(0, 'rgba(232, 195, 106, 0.11)');
+            }
+            grad.addColorStop(1, 'rgba(10, 18, 38, 0)');
+          }
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 2. Twinkling Stars + Subtle Cursor Constellation Lines
+        const nearStars = [];
+        stars.forEach((s) => {
+          s.phase += s.speed;
+          s.x += s.vx;
+          s.y += s.vy;
+
+          if (s.x < 0) s.x = width;
+          if (s.x > width) s.x = 0;
+          if (s.y < 0) s.y = height;
+          if (s.y > height) s.y = 0;
+
+          const pulse = 0.5 + 0.5 * Math.sin(s.phase);
+          const alpha = (s.baseAlpha * (0.45 + 0.55 * pulse)) * (isParchment ? 0.65 : 1);
+
+          const color = isParchment
+            ? (s.isGold ? '#B98222' : '#4E73A8')
+            : (s.isGold ? '#F8E2A6' : '#CFE0FA');
+
+          if (s.isDiamond) {
+            drawFourPointStar(s.x, s.y, s.r * 1.35, color, alpha);
+          } else {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          if (pointer.active) {
+            const dx = pointer.x - s.x;
+            const dy = pointer.y - s.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 145) {
+              nearStars.push({ star: s, dist });
+            }
+          }
+        });
+
+        // Draw delicate golden constellation lines around cursor
+        if (pointer.active && nearStars.length > 0) {
+          ctx.save();
+          ctx.lineWidth = 0.75;
+          for (let i = 0; i < nearStars.length; i++) {
+            const a = nearStars[i];
+            const lineAlpha = (1 - a.dist / 145) * (isParchment ? 0.34 : 0.38);
+            ctx.strokeStyle = isParchment
+              ? `rgba(176, 122, 28, ${lineAlpha})`
+              : `rgba(232, 195, 106, ${lineAlpha})`;
+            ctx.beginPath();
+            ctx.moveTo(pointer.x, pointer.y);
+            ctx.lineTo(a.star.x, a.star.y);
+            ctx.stroke();
+
+            // Connect nearby stars to each other
+            for (let j = i + 1; j < nearStars.length; j++) {
+              const b = nearStars[j];
+              const d2 = Math.hypot(a.star.x - b.star.x, a.star.y - b.star.y);
+              if (d2 < 105) {
+                ctx.beginPath();
+                ctx.moveTo(a.star.x, a.star.y);
+                ctx.lineTo(b.star.x, b.star.y);
+                ctx.stroke();
+              }
+            }
+          }
+          ctx.restore();
+        }
+
+        // 3. Mouse Stardust Trail & Click Burst Particles
+        for (let i = trailParticles.length - 1; i >= 0; i--) {
+          const p = trailParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.985;
+          p.vy *= 0.985;
+          p.life -= p.decay;
+
+          if (p.life <= 0) {
+            trailParticles.splice(i, 1);
+            continue;
+          }
+
+          const pColor = isParchment ? '#C68C25' : '#FDF0C4';
+          if (p.isStar) {
+            drawFourPointStar(p.x, p.y, p.size * 1.25, pColor, p.life);
+          } else {
+            ctx.save();
+            ctx.globalAlpha = p.life * 0.9;
+            ctx.fillStyle = pColor;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        // 4. Golden Click Ripples
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const r = ripples[i];
+          r.r += 2.3;
+          r.alpha *= 0.945;
+
+          if (r.alpha < 0.02 || r.r >= r.maxR) {
+            ripples.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.strokeStyle = isParchment
+            ? `rgba(181, 130, 37, ${r.alpha})`
+            : `rgba(232, 195, 106, ${r.alpha})`;
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(animateCanvas);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        animateCanvas();
+      });
+    })();
+  </script>
+</body>
+</html>

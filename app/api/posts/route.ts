@@ -1,12 +1,21 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
+import { requireRole } from "@/lib/auth";
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const { title, slug, category, coverImage, excerpt, content } = body;
+    const actor = await requireRole(["ADMIN", "EDITOR"]);
+    if (!actor) {
+      return NextResponse.json(
+        { error: "Bạn không có quyền đăng bài viết." },
+        { status: 403 }
+      );
+    }
 
-    // 1. Kiểm tra dữ liệu cơ bản
+    const body = await request.json();
+    const { title, slug, category, coverImage, showCover, excerpt, content } =
+      body;
+
     if (!title || !slug || !content) {
       return NextResponse.json(
         { error: "Vui lòng nhập đủ Tiêu đề, Slug và Nội dung." },
@@ -14,25 +23,28 @@ export async function POST(request: Request) {
       );
     }
 
-    // 2. Kiểm tra xem Slug (URL) đã tồn tại trong MySQL chưa
+    const cleanSlug = String(slug).trim();
     const existingPost = await prisma.post.findUnique({
-      where: { slug },
+      where: { slug: cleanSlug },
     });
 
     if (existingPost) {
       return NextResponse.json(
-        { error: "Đường dẫn (Slug) này đã được sử dụng. Vui lòng đổi tiêu đề khác." },
+        {
+          error:
+            "Đường dẫn (Slug) này đã được sử dụng. Vui lòng đổi tiêu đề khác.",
+        },
         { status: 409 }
       );
     }
 
-    // 3. Ghi dữ liệu vào database MySQL
     const newPost = await prisma.post.create({
       data: {
-        title,
-        slug,
-        category,
+        title: String(title).trim(),
+        slug: cleanSlug,
+        category: category || null,
         coverImage: coverImage || null,
+        ...(typeof showCover === "boolean" ? { showCover } : {}),
         excerpt: excerpt || null,
         content,
       },

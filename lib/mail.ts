@@ -8,18 +8,19 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-export const sendEmail = async (to: string, subject: string, html: string) => {
-  try {
-    const mailOptions = {
-      from: `"Wellness Space" <${process.env.EMAIL_USER}>`,
-      to,
-      subject,
-      html,
-    };
-    await transporter.sendMail(mailOptions);
-    return true;
-  } catch (error) {
-    console.error("Lỗi gửi email:", error);
-    return false;
-  }
-};
+export async function sendEmail(to: string, subject: string, html: string) {
+  const plainText = html
+    .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return await transporter.sendMail({
+    from: `"Cosmic Cat" <${process.env.EMAIL_USER}>`,
+    replyTo: process.env.EMAIL_USER,
+    to,
+    subject,
+    text: plainText,
+    html,
+  });
+}

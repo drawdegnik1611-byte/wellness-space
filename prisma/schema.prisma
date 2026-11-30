@@ -45,6 +45,8 @@ model User {
   avatar    String?  // <-- THÊM DÒNG NÀY
   role      String   @default("USER")
   createdAt DateTime @default(now())
+  displayName          String?
+  displayNameUpdatedAt DateTime?
   orders    Order[]
 }
 
@@ -117,4 +119,34 @@ model OrderItem {
   
   quantity  Int
   price     Int      // Chốt giá ngay tại thời điểm mua (Tránh lỗi thay đổi giá sau này)
+}
+
+model Voucher {
+  id             String    @id @default(cuid())
+  code           String    @unique
+  discountType   String    @default("FIXED")
+  discountValue  Int
+  minOrderValue  Int       @default(0)
+  maxDiscount    Int?
+  usageLimit     Int?
+  usedCount      Int       @default(0)
+  applicableSkus String?   @db.Text // Null = toàn bộ sản phẩm; có giá trị = danh sách SKU ngăn cách bởi dấu ";"
+  expiresAt      DateTime?
+  isActive       Boolean   @default(true)
+  createdAt      DateTime  @default(now())
+}
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  actorId    String
+  actorName  String
+  actorEmail String
+  actorRole  String   // "ADMIN" | "EDITOR"
+  action     String   // "ORDER_STATUS" | "PRODUCT_RESTOCK" | "PRODUCT_MANAGE" | "USER_ROLE" | "VOUCHER_MANAGE"
+  targetId   String?
+  detail     String   @db.Text
+  createdAt  DateTime @default(now())
+
+  @@index([action])
+  @@index([createdAt])
 }

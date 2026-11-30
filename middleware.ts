@@ -1,38 +1,57 @@
-import { NextResponse } from 'next/server'
-import type { NextRequest } from 'next/server'
-import { jwtVerify } from 'jose'
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import { jwtVerify } from "jose";
 
-const SECRET = new TextEncoder().encode(process.env.JWT_SECRET || "khoa-bi-mat-chung-cua-he-thong");
+const SECRET = new TextEncoder().encode(
+  process.env.JWT_SECRET || "fallback_secret"
+);
+
+// Danh sách các trang chỉ ADMIN mới được truy cập (EDITOR gõ thẳng URL sẽ bị đẩy về /admin)
+const ADMIN_ONLY_PATHS = [
+  "/admin/users",
+  "/admin/vouchers",
+  "/admin/products/edit",
+  "/admin/logs",
+];
 
 export async function middleware(request: NextRequest) {
-  const token = request.cookies.get('token')?.value;
-  const isAdminRoute = request.nextUrl.pathname.startsWith('/admin');
+  const { pathname } = request.nextUrl;
+  const token = request.cookies.get("token")?.value;
 
-  // Chỉ can thiệp nếu cố tình vào khu vực /admin
-  if (isAdminRoute) {
+  if (pathname.startsWith("/admin")) {
     if (!token) {
-      // Chưa đăng nhập -> Trả về cổng login chung
-      return NextResponse.redirect(new URL('/login', request.url));
+      const loginUrl = new URL("/login", request.url);
+      loginUrl.searchParams.set("redirect", pathname);
+      return NextResponse.redirect(loginUrl);
     }
 
     try {
-      // Giải mã token để lấy role
       const { payload } = await jwtVerify(token, SECRET);
-      
-      // Nếu có token nhưng chỉ là USER quèn -> Trả về trang chủ, không cho vào
-      if (payload.role !== "ADMIN") {
-        return NextResponse.redirect(new URL('/', request.url));
+      const role = String(payload.role || "").toUpperCase();
+
+      // Chỉ cho phép ADMIN và EDITOR vào khu vực quản trị
+      if (role !== "ADMIN" && role !== "EDITOR") {
+        return NextResponse.redirect(new URL("/", request.url));
       }
-    } catch (error) {
-      // Token lỗi hoặc hết hạn -> Trả về login
-      return NextResponse.redirect(new URL('/login', request.url));
+
+      // Chặn EDITOR truy cập các trang phân quyền, voucher và sửa thông tin/giá sách
+      const isAdminOnlyRoute = ADMIN_ONLY_PATHS.some((path) =>
+        pathname.startsWith(path)
+      );
+
+      if (isAdminOnlyRoute && role !== "ADMIN") {
+        return NextResponse.redirect(new URL("/admin", request.url));
+      }
+    } catch {
+      const loginUrl = new URL("/login", request.url);
+      loginUrl.searchParams.set("redirect", pathname);
+      return NextResponse.redirect(loginUrl);
     }
   }
 
-  // Các trang khác (Trang chủ, login, giỏ hàng...) -> Cho đi qua thoải mái
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ['/admin/:path*'], 
-}
+  matcher: ["/admin/:path*"],
+};

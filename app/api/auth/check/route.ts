@@ -10,11 +10,11 @@ export async function GET() {
 
     if (!token) return NextResponse.json({ success: false });
 
-    // Giải mã thẻ Token bằng "Con dấu đỏ"
-    const secret = new TextEncoder().encode(process.env.JWT_SECRET);
+    const secret = new TextEncoder().encode(
+      process.env.JWT_SECRET || "fallback_secret"
+    );
     const { payload } = await jose.jwtVerify(token, secret);
 
-    // Linh hoạt tìm User bằng ID hoặc Email (tùy xem token cũ của bạn mã hóa cái gì)
     const userId = (payload.id || payload.userId) as string;
     const userEmail = payload.email as string;
 
@@ -30,10 +30,13 @@ export async function GET() {
     return NextResponse.json({
       success: true,
       user: {
+        id: user.id,
         name: user.name,
         email: user.email,
         role: user.role,
-        avatar: user.avatar, // <-- ĐÃ BỔ SUNG TRƯỜNG NÀY ĐỂ FRONTEND NHẬN ĐƯỢC ẢNH
+        avatar: user.avatar,
+        displayName: user.displayName,
+        displayNameUpdatedAt: user.displayNameUpdatedAt,
       },
     });
   } catch (error) {
