@@ -387,7 +387,7 @@ export default function CheckoutForm({
             type="text"
             required
             autoComplete="off"
-            placeholder="VD: 123 Trần Não..."
+            placeholder="Địa chỉ của bạn"
             value={formData.street}
             onFocus={() => {
               if (suggestions.length > 0) setShowSuggestions(true);
