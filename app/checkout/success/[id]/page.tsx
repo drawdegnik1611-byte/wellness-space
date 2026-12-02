@@ -18,9 +18,10 @@ export default async function CheckoutSuccessPage({
 
   // Nội dung chuyển khoản không dấu: "Thanh toan [Mã đơn]"
   const transferContent = `Thanh toan ${shortOrderId}`;
-  const qrUrl = `https://img.vietqr.io/image/MB-09916112000-compact2.png?amount=${order.totalAmount}&addInfo=${encodeURIComponent(
+  const accountName = "DO CHAU CUC PHUONG";
+  const qrUrl = `https://img.vietqr.io/image/TIMO-9017041010513-compact2.png?amount=${order.totalAmount}&addInfo=${encodeURIComponent(
     transferContent
-  )}&accountName=DINH ANH QUAN`;
+  )}&accountName=${encodeURIComponent(accountName)}`;
 
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pt-28 pb-24">
