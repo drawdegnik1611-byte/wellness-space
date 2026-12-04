@@ -3,6 +3,8 @@ import Link from "next/link";
 import { formatDate, stripHtmlText } from "@/lib/utils";
 import CelestialPageHeader from "@/components/ui/CelestialPageHeader";
 
+export const dynamic = "force-dynamic";
+
 interface PostItem {
   id: string | number;
   slug: string;
@@ -12,6 +14,14 @@ interface PostItem {
   excerpt: string | null;
   content: string;
   createdAt: Date;
+  author: {
+    name: string;
+    displayName: string | null;
+  } | null;
+  _count: {
+    likes: number;
+    comments: number;
+  };
 }
 
 const CATEGORY_TABS = [
@@ -59,6 +69,14 @@ export default async function TanVanPage({
           ? { category: categoryFilter }
           : { NOT: { category: "Y lý" } }),
         ...(searchQuery ? { title: { contains: searchQuery } } : {}),
+      },
+      include: {
+        author: {
+          select: { name: true, displayName: true },
+        },
+        _count: {
+          select: { likes: true, comments: true },
+        },
       },
       orderBy: { createdAt: "desc" },
     });
@@ -245,6 +263,8 @@ export default async function TanVanPage({
                 post.content || ""
               );
               const readMins = estimateReadingMinutes(post.content || "");
+              const authorName =
+                post.author?.displayName || post.author?.name || "Cosmic Cat";
 
               return (
                 <Link
@@ -341,11 +361,21 @@ export default async function TanVanPage({
                     </div>
 
                     <h2
-                      className="mb-3 line-clamp-2 break-words font-serif text-2xl font-semibold leading-snug transition-opacity group-hover:opacity-80"
+                      className="mb-2 line-clamp-2 break-words font-serif text-2xl font-semibold leading-snug transition-opacity group-hover:opacity-80"
                       style={{ color: "var(--text-primary)" }}
                     >
                       {post.title}
                     </h2>
+
+                    <p
+                      className="mb-3 text-xs font-medium"
+                      style={{ color: "var(--text-muted)" }}
+                    >
+                      Tác giả:{" "}
+                      <span style={{ color: "var(--text-secondary)" }}>
+                        {authorName}
+                      </span>
+                    </p>
 
                     <p
                       className="mb-6 line-clamp-3 break-words font-sans text-sm font-light leading-relaxed"
@@ -364,6 +394,49 @@ export default async function TanVanPage({
                       >
                         Đọc tiếp →
                       </span>
+
+                      <div
+                        className="flex items-center gap-3 font-mono text-xs"
+                        style={{ color: "var(--text-muted)" }}
+                      >
+                        <span
+                          className="inline-flex items-center gap-1"
+                          title="Dấu chân mèo"
+                        >
+                          <svg
+                            className="h-3.5 w-3.5"
+                            style={{ color: "var(--accent-ink)" }}
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                          >
+                            <ellipse cx="6.2" cy="9.2" rx="1.7" ry="2.2" transform="rotate(-18 6.2 9.2)" />
+                            <ellipse cx="10.1" cy="6.6" rx="1.6" ry="2.3" transform="rotate(-6 10.1 6.6)" />
+                            <ellipse cx="14.2" cy="6.6" rx="1.6" ry="2.3" transform="rotate(6 14.2 6.6)" />
+                            <ellipse cx="18.0" cy="9.2" rx="1.7" ry="2.2" transform="rotate(18 18.0 9.2)" />
+                            <path d="M12 11.4c-2.6 0-5.1 2.2-5.1 4.8 0 1.8 1.3 2.9 2.9 2.9 1.0 0 1.6-.4 2.2-.4s1.2.4 2.2.4c1.6 0 2.9-1.1 2.9-2.9 0-2.6-2.5-4.8-5.1-4.8z" />
+                          </svg>
+                          {post._count?.likes ?? 0}
+                        </span>
+                        <span
+                          className="inline-flex items-center gap-1"
+                          title="Bình luận"
+                        >
+                          <svg
+                            className="h-3.5 w-3.5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M8 10h8M8 14h5m-9 6l2.5-3.5A8 8 0 1120 12a8 8 0 01-11.5 7.2L4 20z"
+                            />
+                          </svg>
+                          {post._count?.comments ?? 0}
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </Link>

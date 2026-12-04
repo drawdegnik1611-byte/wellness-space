@@ -18,11 +18,17 @@ model Post {
   excerpt     String?        @db.Text
   content     String         @db.LongText
   coverImage  String?
-  showCover   Boolean        @default(true) 
+  showCover   Boolean        @default(true)
+  authorId    String?
+  author      User?          @relation(fields: [authorId], references: [id], onDelete: SetNull)
   createdAt   DateTime       @default(now())
   updatedAt   DateTime       @updatedAt
-  
+
   revisions   PostRevision[]
+  likes       PostLike[]
+  comments    PostComment[]
+
+  @@index([authorId])
 }
 
 model PostRevision {
@@ -34,20 +40,52 @@ model PostRevision {
   savedAt   DateTime @default(now())
 }
 
+model PostLike {
+  id        String   @id @default(cuid())
+  postId    String
+  userId    String
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([postId, userId])
+  @@index([postId])
+  @@index([userId])
+}
+
+model PostComment {
+  id        String   @id @default(cuid())
+  postId    String
+  userId    String
+  content   String   @db.Text
+  isEdited  Boolean  @default(false)
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([postId, createdAt])
+  @@index([userId])
+}
+
 // ==========================================
 // TÀI KHOẢN NGƯỜI DÙNG & ADMIN
 // ==========================================
 model User {
-  id        String   @id @default(uuid())
-  name      String
-  email     String   @unique
-  password  String
-  avatar    String?  // <-- THÊM DÒNG NÀY
-  role      String   @default("USER")
-  createdAt DateTime @default(now())
+  id                   String        @id @default(uuid())
+  name                 String
+  email                String        @unique
+  password             String
+  avatar               String?
+  role                 String        @default("USER")
+  createdAt            DateTime      @default(now())
   displayName          String?
   displayNameUpdatedAt DateTime?
-  orders    Order[]
+
+  orders               Order[]
+  posts                Post[]
+  postLikes            PostLike[]
+  postComments         PostComment[]
 }
 
 // ==========================================
@@ -55,70 +93,65 @@ model User {
 // ==========================================
 model Product {
   id          String      @id @default(uuid())
-  sku         String      @unique 
+  sku         String      @unique
   title       String
   slug        String      @unique
   category    String      @default("Tủ sách")
-  price       Int       
-  discount    Int         @default(0) 
+  price       Int
+  discount    Int         @default(0)
   coverImage  String?
   description String?     @db.Text
   inStock     Int         @default(0)
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
-  
-  // Liên kết: Một cuốn sách có thể nằm trong nhiều Chi tiết Đơn hàng
+
   orderItems  OrderItem[]
 }
 
 enum OrderStatus {
-  PENDING    // Chờ thanh toán
-  PAID       // Đã thanh toán (Admin duyệt)
-  SHIPPED    // Đang giao
-  CANCELLED  // Đã hủy
+  PENDING
+  PAID
+  SHIPPED
+  CANCELLED
 }
 
 model Order {
   id            String      @id @default(cuid())
-  
-  // Liên kết user (Khách vãng lai mua hàng thì userId = null)
+
   userId        String?
   user          User?       @relation(fields: [userId], references: [id])
-  
-  // Thông tin giao hàng
+
   customerName  String
   customerEmail String
   customerPhone String
   address       String
   note          String?
 
-  // Tài chính
   subTotal      Int
   discount      Int         @default(0)
-  shippingFee   Int         @default(0) 
+  shippingFee   Int         @default(0)
   totalAmount   Int
-  
-  paymentMethod String      @default("QR") 
+
+  paymentMethod String      @default("QR")
   status        OrderStatus @default(PENDING)
-  
-  // Liên kết: Một đơn hàng có nhiều Chi tiết Đơn hàng (Nhiều loại sách)
+
   orderItems    OrderItem[]
-  
+
   createdAt     DateTime    @default(now())
   updatedAt     DateTime    @updatedAt
 }
 
 model OrderItem {
-  id        String   @id @default(cuid())
-  
+  id        String  @id @default(cuid())
+
   orderId   String
-  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
   productId String
-  product   Product  @relation(fields: [productId], references: [id])
-  
+  product   Product @relation(fields: [productId], references: [id])
+
   quantity  Int
-  price     Int      // Chốt giá ngay tại thời điểm mua (Tránh lỗi thay đổi giá sau này)
+  price     Int
 }
 
 model Voucher {
@@ -130,7 +163,7 @@ model Voucher {
   maxDiscount    Int?
   usageLimit     Int?
   usedCount      Int       @default(0)
-  applicableSkus String?   @db.Text // Null = toàn bộ sản phẩm; có giá trị = danh sách SKU ngăn cách bởi dấu ";"
+  applicableSkus String?   @db.Text
   expiresAt      DateTime?
   isActive       Boolean   @default(true)
   createdAt      DateTime  @default(now())
@@ -141,8 +174,8 @@ model ActivityLog {
   actorId    String
   actorName  String
   actorEmail String
-  actorRole  String   // "ADMIN" | "EDITOR"
-  action     String   // "ORDER_STATUS" | "PRODUCT_RESTOCK" | "PRODUCT_MANAGE" | "USER_ROLE" | "VOUCHER_MANAGE"
+  actorRole  String
+  action     String   // "ORDER_STATUS" | "PRODUCT_RESTOCK" | "PRODUCT_MANAGE" | "USER_ROLE" | "VOUCHER_MANAGE" | "COMMENT_MODERATE"
   targetId   String?
   detail     String   @db.Text
   createdAt  DateTime @default(now())

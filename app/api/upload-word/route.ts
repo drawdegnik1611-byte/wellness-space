@@ -91,6 +91,7 @@ export async function POST(req: NextRequest) {
         content: htmlContent,
         excerpt,
         category: "Tản văn",
+        authorId: actor.id
       },
     });
 

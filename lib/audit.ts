@@ -6,7 +6,8 @@ export type AuditAction =
   | "PRODUCT_RESTOCK"
   | "PRODUCT_MANAGE"
   | "USER_ROLE"
-  | "VOUCHER_MANAGE";
+  | "VOUCHER_MANAGE"
+  | "COMMENT_MODERATE";
 
 interface LogActivityInput {
   actor: Pick<AuthUser, "id" | "name" | "displayName" | "email" | "role">;

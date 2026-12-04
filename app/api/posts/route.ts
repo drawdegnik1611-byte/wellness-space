@@ -47,6 +47,7 @@ export async function POST(request: Request) {
         ...(typeof showCover === "boolean" ? { showCover } : {}),
         excerpt: excerpt || null,
         content,
+        authorId: actor.id
       },
     });
 
